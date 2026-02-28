@@ -1,0 +1,1896 @@
+Full Length Article
+Towards collective intelligence in agriculture: Deep reinforcement learning 
+and digital twins for efficient management of collective irrigation water 
+distribution systems
+Chouaib El Hachimi
+a , b , c , d , *
+, Salwa Belaqziz
+c , e
+, Saïd Khabba
+c , f
+, Hasan Karjoun
+g
+,  
+Mohamed Hakim Kharrou
+h
+, Bouchra Ait Hssaine
+c
+, Salah Er-Raki
+c , i
+, Andre Daccache
+d
+,  
+Abdelghani Chehbouni
+c , j
+, Qihao Weng
+a , b , k , *
+a
+JC STEM Lab of Earth Observations, Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong
+b
+Research Centre for Artificial Intelligence in Geomatics, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong
+c
+Center for Remote Sensing Applications (CRSA), Mohammed VI Polytechnic University (UM6P), Benguerir, Morocco
+d
+Department of Biological and Agricultural Engineering, University of California, Davis, CA 95616, USA
+e
+LabSIV Laboratory, Faculty of Science, Department of Computer Science, Ibn Zohr University (UIZ), Agadir, Morocco
+f
+LMFE, Department of Physics, Faculty of Sciences Semlalia (FSSM), Cadi Ayyad University (UCA), Marrakesh, Morocco
+g
+Computer Science, Artificial Intelligence and Cyber Security Laboratory (2IACS), ENSET Mohammedia, University Hassan II of Casablanca, Morocco
+h
+International Water Research Institute (IWRI), Mohammed VI Polytechnic University (UM6P), Benguerir, Morocco
+i
+ProcEDE/AgroBiotech center, Department of Physics, Faculty of Sciences and Technics (FSTM), Cadi Ayyad University (UCA), Marrakesh, Morocco
+j
+Centre d ’ Etudes Spatiales de la Biosph `ere (CESBIO), Universit ´e de Toulouse, CNES, CNRS, IRD, UPS, Toulouse 31400, France
+k
+Research Institute of Land and Space, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong
+ARTICLE INFO
+Keywords:
+Deep reinforcement learning
+Optimization
+Genetic algorithms
+Open-canal irrigation systems
+Irrigation water management
+ABSTRACT
+Optimizing traditional Open-Channel Irrigation Systems (OCIS) is crucial for enhancing water sustainability and 
+food security in water-scarce regions. OCIS remains widely used in many countries but receives less research 
+attention in optimization studies compared to the rapid advancements in precision agriculture, which leverage 
+new technologies such as artificial intelligence, remote sensing, drones, and the internet of things. Here, this 
+study aims to optimize Water Use Efficiency (WUE) in the context of OCIS by proposing a framework for an 
+adaptive spatiotemporal distribution of sowing dates. The framework consists of an intelligent agent interacting 
+with a Digital Twin (DT). R3 district, an irrigated area within the Tensift basin in Morocco was used as a study 
+site. Agrometeorological data from an automatic weather station installed in R3 district feeds the DT. This latter 
+operates currently as a Digital Model with no bidirectional data integration, and comprises a module based on 
+the AquaCrop model to simulate crop growth, development, and yield, and another module using graph theory to 
+simulate the OCIS. The study evaluates genetic algorithms (GAs), an evolutionary optimization technique, versus 
+a deep deterministic policy gradient (DDPG) agent for recommending the adaptive spatiotemporal distribution of 
+sowing dates. The objective function is formulated as a constrained maximization of a Lagrangian function 
+representing WUE, subject to the constraints imposed by the OCIS. The DDPG agent was trained for 1000 epochs, 
+while GA ran for 100 generations. Results showed that the DDPG agent effectively learned the environment ’ s 
+dynamics through interactions with the R3 DT, as evidenced by increasing trend in the reward signals. However, 
+GAs showed prolonged stagnation at multiple plateaus suggesting that GAs were unable to escape suboptimal 
+solutions. In terms of training time, GAs take the longest. Additionally, comparing a same-day sowing date 
+scenario to the adaptive sowing dates scenario recommended by the DDPG agent revealed a 4.69% increase in 
+the total crop yield with WUE of 1.95 while adhering to the hydraulic constraints of OCIS. This study marks a first 
+step toward utilizing intelligent agents in critical areas such as irrigation water management. Future work will 
+focus on enhancing the R3 DT to increase the agent ’ s robustness, enabling it to generate reliable recommen -
+dations for real-world applications.
+* Corresponding authors.
+E-mail addresses: elhachimi.ch@gmail.com (C. El Hachimi), qihao.weng@polyu.edu.hk (Q. Weng). 
+Contents lists available at ScienceDirect
+Energy Nexus
+journal homepage: www.elsevi er.com/loc ate/nexus
+https://doi.org/10.1016/j.nexus.2025.100599
+Received 13 December 2024; Received in revised form 22 October 2025; Accepted 17 November 2025  
+Energy Nexus 20 (2025) 100599 
+Available online 19 November 2025 
+2772-4271/© 2025 The Authors. Published by Elsevier Ltd. This is an open access article under the CC BY license ( http://creativecommons.org/licenses/by/4.0/ ). 
+1. Introduction
+Irrigation is a crucial component of agriculture, enabling crop pro -
+duction in otherwise dry or semi-arid regions. In the modern era, 
+depending on the water source, irrigation systems are classified into two 
+categories: on-farm irrigation systems, which deliver water directly to 
+fields (e.g., drip, sprinkler, surface or subsurface irrigation [ 1–3 ]), and 
+collective water distribution systems [ 4 ], which transport water to farms 
+(e.g., pressurized pipelines or open-channel systems).
+The strengths and cost-effectiveness of collective water distribution 
+systems have made them a focus and kept them in use in several coun -
+tries, such as the United States of America (USA) [ 5 ], Morocco [ 6 ], 
+France [ 7 ], Australia [ 8 ], and Spain [ 9 ]. However, these systems, 
+espcially the Open-Channel Irrigation System (OCIS), face significant 
+challenges, particularly with the increasing adoption of modern on-farm 
+irrigation systems such as pressurized drip and sprinklers. OCIS is 
+considered less efficient compared to these new generation of irrigation 
+systems [ 10–13 ], due to water losses from runoff and deep percolation 
+and the complexity of coordinating water distribution to hetergenious 
+fields and conflict of interest between farmers sometimes.
+While offering high precision and water efficiency, on-farm pres -
+surized systems comes with infrastructural cost, requiring growers to 
+build irrigation water reservoirs to pressurize water from canals. This 
+not only increases costs but also leads to land loss, making these systems 
+less accessible to smallholder farmers, especially in developing countries 
+such as Morocco.
+In Morocco, known for its strategic vision of building dams [ 14 ], 
+OCIS have been installed in various regions, including the plains of 
+Haouz and Doukkala. These systems consist of open waterways that 
+convey water from nearby dams to target irrigated areas such as R3 
+district. In this latter, a network of channels with varying capacities 
+(ranging between 30 and 120 L/s) was installed to distribute water to 
+concerned agricultural fields [ 15 ].
+The operation of this subsystem is managed by farmers’ associations, 
+which are responsible for keeping the system in operational condition, 
+and estimating, assigning, and supplying the appropriate amount of 
+water to farmers. The water assignment process is based on the volume 
+of water available in the dam, the irrigated area, and meteorological 
+observations. However, specific crop requirements and actual water 
+stress conditions are not taken into account [ 16 ].
+With the increasing shift to on-farm efficient irrigation technologies 
+[ 2 ], espcially drip irrigation, the succession of many years of droughts 
+[ 17 , 18 ] and the resulting severity impacting the water available in dams 
+[ 19 ], combined with issues related to farmers’ accumulated debts from 
+unpaid water bills to dams, many farmers are often unable to access the 
+OCIS. This has led some to resort to illegally extracting water from the 
+OCIS or nearby rivers, while others have turned to well irrigation. These 
+practices exacerbate the problem, rendering the OCIS less effective and 
+causing large parts of the system to be abandoned.
+Morocco has made significant efforts to transition to efficient irri -
+gation systems, such as drip irrigation, by developing programs that 
+subsidize drip irrigation equipment and support farmers. The programs 
+promote the cultivation of high-value crops. However, achieving crop- 
+region adequacy remains a challenge. For instance, in Haouz plain, 
+the transition from annual crops such as wheat and market gardening to 
+perennial crops, such as olive and citrus orchards, which require water 
+year-round, has highlighted limitations of OCIS in this context. On one 
+hand, OCIS became not suitable due to the need of high level of irriga -
+tion frequency and pressurized water. And on the other hand, the 
+transition has accelerated groundwater depletion, creating an alarming 
+situation [ 20–23 ]. This raises questions about these systems’ efficiency 
+and adaptation to the Moroccan context and underscores the need for 
+policies that ensure crop-region adequacy. Such policies should evaluate 
+the trade-offs between cost, economic benefit, water usage, and envi -
+ronmental impact, where OCIS, if well-managed, may still offer a viable 
+solution.
+In alignment with this vision, one current of thought sees that the 
+existing infrastructure of OCIS should not be abandoned overnight. 
+Instead, the transition to efficient irrigation systems should be accom -
+panied by the optimized use of existing infrastructure, which represents 
+a significant investment of public funds. This can be achieved by 
+leveraging Collective Intelligence (CI) [ 24 ], Digital Twins (DTs), opti -
+mization techniques, crop modeling, and artificial intelligence.
+Nik and Moazami [ 24 ] demonstrate the effectiveness of CI in urban 
+demand-side management (DSM) by enhancing energy flexibility and 
+climate resilience for buildings in Stockholm. Using simple forward (1) 
+and backward (0) signals to adjust indoor temperature ranges, CI en -
+ables decentralized decision-making without computationally intensive 
+systems. Tested under various climate scenarios, the CI approach 
+effectively reduces energy demand, absorbs climate shocks, and adapts 
+rapidly to variations. Performance indicators, including Demand Flexi -
+bility Factor (DFF) and Agility Factor (AF), highlight improved auton -
+omy, shorter engagement times, and faster recovery, resulting in higher 
+resilience and demand flexibility.
+A collective intelligence approach in the context of R3 district, an 
+irrigated area within the Tensift basin in Morocco, focuses on optimizing 
+the productivity and resource efficiency of the entire irrigation network, 
+rather than prioritizing the individual interests of each farmer. Even 
+though decisions about cropping plans are currently made collectively in 
+R3 district, which is a valuable and inclusive practice, they are not 
+dynamically optimized based on OCIS constraints, crop water demand, 
+or total district-wide yield. The proposed collective intelligence frame -
+work addresses this limitation by enabling an intelligent agent to opti -
+mize sowing date distributions based on R3-wide yield and water use 
+objectives, by simulating each field under various scenarios and iden -
+tifying a compromise that balances the needs and constraints across all 
+fields. This shifts the decision-making paradigm from static planning to 
+adaptive optimization that serves the common good, overcoming the 
+inefficiencies that may arise from fragmented, farmer-specific decisions 
+and interests.
+Regarding DTs, the concept was introduced in the early twenty-first 
+century, initially within the field of manufacturing and engineering [ 25 ,
+26 ], before gaining wider traction and being further developed for 
+application in other domains as a framework linking physical and virtual 
+systems for real-time simulation and optimization [ 27–30 ].
+In agriculture, DTs have demonstrated their potential. For instance, 
+Kim and Heo [ 31 ] studied the potential of DT concept to optimize 
+agricultural management practices. DT is a virtual representation of a 
+real-world object or system, integrating interdisciplinary knowledge and 
+advanced technologies to replicate physical processes. DTs have shown 
+immense potential across various fields, including agriculture, where 
+they enable precise management and prediction of outcomes through 
+big data and systematic analysis. Another application of DT in agricul -
+ture by [ 31 ] where an agricultural DT was developed using mandarins as 
+a model crop for data sourced from approximately 185,000 hectares and 
+aggregated then analyzed based on statistical and machine leanirng 
+models, highlighting how DTs can transform agriculture. Various studies 
+have reviewed the potential of DT in agriculture, such as [ 32 , 33 ], who 
+highlighted its transformative role in enabling virtual monitoring, pre -
+diction, and optimization of farming processes.
+Despite its promise, adoption in agriculture remains slower 
+compared to sectors like manufacturing [ 34 ], smart cities [ 35 ] and 
+construction [ 36 ]. For instance, Li et al. [ 32 ] investigates the potential of 
+the DT concept for the development of intelligent tunnel construction, 
+and the study revealed that the implementation of DT greatly enhances 
+the field, especially when it integrates various technologies such as 
+sensor networks, the Internet of Things (IoT), computer vision-based 
+twin data acquisition, communication, natural language processing 
+(NLP), automatic control-based connection, and geometric, semantic, 
+and analytical integrated twin modeling.
+For R3 OCIS, the DT consists of building a replica of the system 
+including irrigation channels representation, crop modeling and 
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+2 
+simulation for the agricultural season following the practices observed 
+in R3 district. This DT will serve as a foundational environment for an 
+intelligent agent to interact with, leveraging the capabilities of try-and- 
+error paradigm from the Reinforcement Learning (RL) field.
+RL, come into use in the field of artificial intelligence (AI) through 
+early work by [ 37 ], and was later formalized by various works [ 38 – 40 ]. 
+RL has evolved from dynamic programming concepts [ 41 ] into modern 
+deep RL approaches that integrate deep neural networks into their ar -
+chitectures [ 42 , 43 ]. RL has been widely applied to solve complex opti -
+mization problems that rely on trial-and-error learning and multi-step 
+decision-making processes, typically modeled as Markov decision pro -
+cesses [ 44 ]. For instance RL aproches were asssed in managing resource 
+scheduling [ 45 , 46 ], management of traffic congestion under constraints 
+in transportation systems [ 47 ], and other complex decision-making 
+environments [ 48 – 54 ].
+Recently RL was applied to agriculture and irrigation systems. While 
+recent studies have applied DRL to optimize irrigation in on-demand 
+systems [ 55 – 58 ], and as reported by [ 59 ], few address the unique 
+complexity of OCIS, where water delivery is constrained by physical 
+flow limitations.
+Moreover, prior optimization attempts for OCIS have generally relied 
+on static or heuristic strategies, which lack adaptive decision-making 
+capacity, that DRL enables. For instance, Belaqziz et al. [ 60 ] proposed 
+an irrigation planning tool using the Covariance Matrix Adaptation – 
+Evolution Strategy (CMA-ES) to optimize scheduling based on an Irri -
+gation Priority Index (IPI) under canal capacity constraints. Belaqziz 
+et al. [ 61 ] developed a multi-agent system (MAS) to simulate negotia -
+tions between farmers and policymakers for water allocation. More 
+recently, El Fartassi et al. [ 62 ] introduced an agent-based framework 
+combining behavioral and biophysical models to evaluate groundwater 
+access and soil salinity trade-offs under climate change. While these 
+contributions highlight important aspects of OCIS governance and 
+optimization, they remain limited to static optimization or 
+scenario-based simulations.
+Joining these efforts for optimizing the legacy OCIS, our study ad -
+vances the state of the art by introducing a hybrid framework that in -
+tegrates the concept of Digital Twins (DTs) and DRL in the OCIS context. 
+Unlike prior works that apply DRL only to on-demand irrigation or rely 
+on static optimization methods for OCIS, our approach features an 
+interactive intelligent agent operating within a DT of the entire irriga -
+tion district. This allows the agent to continuously learn from full-season 
+simulations, optimize spatiotemporal sowing date distributions, and 
+maximize the Water Use Efficiency (WUE) while respecting hydraulic 
+constraints.
+2. Study site and data
+The study area is located in Tensift Basin in Morocco, 40 km east of 
+Marrakesh city, between latitudes 31
+◦
+40 ′ 33 ″ and 31
+◦
+37 ′ 5 ″ North and 
+longitudes 7
+◦
+39 ′ 2 ″ and 7
+◦
+34 ′ 4 ″ West ( Fig. 1 ). It is an irrigated area of 
+about 2800 hectares called R3 district. According to the K ¨oppen classi -
+fication, the region exhibits Mediterranean Hot-Summer climate corre -
+sponding to a semi-arid climate, characterized by hot, dry summers and 
+mild, wet winters, transitioning, in certain years, to arid conditions. The 
+annual precipitation average is about 122 mm, whereas the evaporative 
+demand is about 1476 mm per year based in analysis of in-situ data 
+covering the period between 2013 and 2020 [ 63 ].
+In R3, an OCIS is installed and managed by the Regional Office of 
+Agricultural Development of Haouz (ORMVAH). Since its installation, 
+the crop basket of R3 has been dominated by cereals (45% in 
+Fig. 1. The open canal irrigation system in R3, Tensift basin, Morocco. The channel naming is based on the channel ’ s capacity. R3P2 represents the primary channel, 
+S indicates secondary channels, and T denotes tertiary channels. A natural number is appended to each channel name as an incremental identifier for each channel 
+modification or extension.
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+3 
+2011 – 2012), primarily wheat, followed by annual crops, with only a few 
+orchards present. However, driven by efforts to modernize agriculture 
+and implement policies that promote crops with higher economic value, 
+orchards, mainly olive trees, have increasingly taken up more space [ 6 ].
+The OCIS supplies water to R3 through ROCADE, the main canal with 
+a capacity of 900 L/s, sourced from the Hassan I Dam in the neighboring 
+Oum Erabia basin. ROCADE feeds into the primary canal P2, which 
+distributes water to agricultural fields through secondary (S) and ter -
+tiary (T) canals ( Fig. 2 ). This classification is generally based on canal 
+capacity, though exceptions exist where a canal with a secondary ca -
+pacity is still considered tertiary. Each canal, typically a tertiary, can 
+irrigate up to 10 fields simultaneously, although some fields are irri -
+gated directly by secondary or primary canals.
+2.1. Weather data
+The in-situ agrometeorological data were collected from the auto -
+matic weather station (AWS) installed in R3, covering the period from 
+January 3, 2013, to January 21, 2021, at half-hour intervals, located at 
+31.65936 latitude,   7.60655 longitude and 574 m elevation. The AWS 
+is equipped with various sensors to measure air temperature (Ta), 
+relative humidity (RH), solar radiation (Rs), and wind speed (Ws).
+As with most in-situ measurement stations, R3 AWS reported missing 
+values [ 64 – 66 ], ranging from 1.86 to 3.66 %. Accordingly, a quality 
+control (QC) method based on artificial intelligence and multi-source 
+reanalysis was implemented to produce a complete agro -
+meteorological time series [ 67 ].
+2.2. Irrigation water management protocol in R3 district
+Water distribution management of the R3 irrigation district follows a 
+seasonal protocol developed in collaboration between local farmers ’ 
+associations and ORMVAH [ 6 ]. At the beginning of the agricultural 
+season, the involved parties meet to decide the total water volume 
+allocated to the R3 district, depending on water availability in the 
+Hassan I dam, and decide the cropping plan for the district, including 
+Fig. 2. Photographs of the different types of channels in R3 district: (a) ROCADE channel (b), (c) and (d) secondary channels, and (e) and (f) tertary channels.
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+4 
+crop type, sowing date, irrigated area, and irrigation schedule.
+Irrigation water is organized into rounds, typically ranging from 3 to 
+7 irrigation events per season. The starting dates and volumes assigned 
+to each round are decided during the seasonal meeting and depend on 
+the number of irrigated fields which vary from one season to another 
+based on farmers ’ preferences and their financial constraints [ 60 ].
+The current water distribution system in the R3 open-channel irri -
+gation network often fails to fully align with farmers ’ irrigation needs, 
+leading to inefficiencies. Some fields may receive excess water, while 
+others experience water stress, negatively affecting crop productivity. 
+This challenge is exacerbated by the rotational water supply schedule 
+commonly used in such systems. Farmers on rotational schedules often 
+overuse their allocated water to compensate for inflexible access, unlike 
+on-demand systems that align water delivery with real-time needs. 
+However, implementing on-demand supply is impractical for open- 
+channel networks due to hydraulic limitations. This underscores the 
+importance of optimizing sowing date decisions to improve water dis -
+tribution reliability — ensuring timely delivery — and adequacy, guaran -
+teeing sufficient water to meet crop requirements.
+3. Methodology
+3.1. Formulation of the optimization problem
+This study focuses on developing a framework for the efficient use of 
+open-channel water distribution systems using R3 district (Marrakech, 
+Morocco) as study site ( Fig. 1 ). The approach consists of optimizing the 
+spatiotemporal distribution of sowing dates to enhance the distribution 
+reliability thus preventing water stress and enhancing the crop pro -
+ductivity of the district. The system is modeled using a DT consisting of 
+AquaCrop [ 68 ], a biophysical crop growth and yield estimation growth 
+model and an open-channel irrigation network simulator for simulating 
+the protocol used in R3 district during each agricultural season and 
+ensuring water constraints are respected.
+The problem is formulated as a multi-objective optimization where 
+the key variables are the sowing dates for different agricultural fields. 
+The objectives are to maximize the total crop yield ( Eq. (1) ) and mini -
+mize seasonal irrigation ( W
+irrigation
+) subject to the constraints imposed by 
+the OCIS ( Eqs. (13) and (14) ). 
+Total Yield ( t ) =
+∑
+n
+i = 1
+( Y
+i
+× A
+i
+) (1) 
+where Y
+i 
+is the yield in tons per hectare (t/ha) for field i, estimated based 
+on Eq. (11) , A
+i 
+is the area of field i in hectares (ha), n is the total number 
+of fields. For this study the total number of fields (n) within the district is 
+equivalent to 32.
+For each agricultural field, W
+irrigation
+is determined by summing the 
+irrigation events over the growing season. To this, Aquacrop tracks the 
+water in the root zone using the soil water balance model ( Eq. (9) ). The 
+crop ’ s water needs, or evapotrantspration (ET), is calculated using 
+reference evapotranspiration (ETo), adjusted by the crop ’ s specific 
+growth stage and water stress conditions, and accounting for effective 
+rainfall, which contributes to the root zone, reducing the amount of 
+irrigation needed. 
+ETc = ETo × Kc (2) 
+where Kc is the crop coefficient that varies with crop development 
+stages.
+Total Yield and Seasonal Irrigation are combined in the agronomic 
+water use efficiency ( WUE ) ( Eq. (3) ), a metric that measures how 
+effectively irrigation water is used to produce crop yield, defined as the 
+crop yield obtained per unit of irrigation water applied during the 
+agricultural season. 
+WUE =
+Total Yield ( Kg )
+W
+irrigation
+( m
+3
+)
+(3) 
+The violation of R3 OCIS constraints results in either water deficit or 
+surplus. To incorporate these constraints into the objective function and 
+penalize deviations, a water difference term, D ( t ) ( Eq. (4) ), is intro -
+duced. This term represents the difference between the water supply 
+( W
+supply 
+( Eq. (5) )) provided by the irrigation network and the water 
+demand ( W
+demand
+) estimated using the AquaCrop model ( Eq. (6) ). The 
+absolute value of D ( t ) accounts for both deficits and surpluses, with an 
+optimal scenario achieved when the difference equals zero. 
+D ( t ) =
+⃒
+⃒
+W
+supply
+( t )   W
+demand
+( t )
+⃒
+⃒
+(4) 
+where W
+supply
+( t ) , and W
+demand
+( t ) represent the water supply and the 
+water demand at time t , respectively.
+For each canal, the volume of supplied water ( W
+supply
+, m
+3
+) is ob -
+tained from the canal conveyance capacity (C, l.s
+-1
+) at a given opera -
+tional time (T, s) ( Eq. (5) ). 
+W
+supply
+= C × T × 10
+  3
+(5) 
+W
+demand
+=
+∑
+n
+i = 1
+d
+i
+× A
+i
+× 10
+  3
+(6) 
+where W
+demand 
+is the total water needs in cubic meters (m
+3
+), d
+i 
+is the 
+water depth requirement in millimeters (mm) for field i , A
+i 
+is the area of 
+field i in square meters (m
+2
+), and n is the total number of fields.
+The simulation of the agricultural season follows the steps illustrated 
+in Fig. 3 , which reflect the practices observed in the study area.
+At the beginning of the season, each field is assigned a sowing date 
+within the wheat planting calendar (between October 15 and December 
+31 [ 69 ]). The R3 digital twin (DT) simulates crop growth for all fields 
+simultaneously until 5% of the fields experience a water stress coeffi -
+cient, Ks ( Eq. (12) ), below 0.7. This marks the date of the first irrigation 
+round. On this date, the water needs ( W
+demand
+) are calculated and 
+summed in millimeters (mm), then converted to cubic meters (m
+3
+) using 
+Eq. (4) . The R3 DT continues the simulation until the end of the agri -
+cultural season to determine the yield and seasonal irrigation for each 
+scenario.
+The resulting multi-objective function consists of maximizing the 
+WUE term subject to the hydraulic constraints of OCIS. This constrained 
+maximization problem is equivalent to maximize the Lagrangian for -
+mula of Eq. (7) . 
+Fig. 3. Observed steps of the agricultural season in R3 district.
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+5 
+L = WUE   λ ⋅
+∑
+T
+t = 1
+| D ( t )| (7) 
+where λ is Lagrange multiplier associated with the water difference 
+constraints and incorporates also a multiplicative scaling factor.
+Based on Eq. (7) , deep reinforcement learning (DRL) and genetic 
+algorithms (GA) are compared in optimizing the objective function of 
+Eq. (8) , incorporated in the reward engineering and fitness function for 
+both algorithms, respectively. 
+Objective function = max ( L ) (8) 
+3.2. Digital twin (DT) of the R3 gravity irrigation network
+The proposed R3 DT is made up of two components: a spatial crop 
+simulation model (CSM) and a tree-based representation of the OCIS. 
+The R3 DT belongs to the first class of digital twins, known as Digital 
+Model (DM) [ 33 ]. This current version does not yet qualify as a Digital 
+Shadow (DS), the second level of a DT, even though data from the R3 
+AWS are frequently updated, because this process is not yet fully auto -
+mated. The current R3 DT represents the foundation that will be 
+enhanced, in future work, with bi-directional data exchange and 
+real-time synchronization to reach the higher DT maturity level, serving 
+the optimization of agricultural management practices in both field and 
+large scales.
+The CSM used in this version of R3 DT is the AquaCrop model, which 
+offers a mathematical representation of a specific crop development as 
+function of environmental variables, soil parameters, and farming 
+practices, particularly irrigation.
+AquaCrop is a functional crop model widely used to simulate crop 
+growth, development and yield due to its balance between the 
+complexity and data-intensive nature of mechanistic models and the 
+simplicity of statistical models. AquaCrop sits in the middle, simplifying 
+crop processes while maintaining flexibility and accuracy, leading to its 
+successful application across various crops and regions and at different 
+scales [ 70 – 73 ].
+AquaCrop is developed around the soil-plant-atmosphere continuum 
+( Fig. 4 ) [ 74 ]: (1) the soil component simulation is based on the water 
+balance ( Eq. (9) ); (2) the crop component, including development, 
+growth, and yield processes, is simulated using a series of equations 
+based on the water productivity ( WP ) framework, with the central 
+equations being Eqs. (10) and (11) ; and (3) the atmosphere component, 
+which accounts for the thermal regime, precipitation, evaporative de -
+mand ( ETo ), and carbon dioxide (CO
+2
+) concentration. 
+P + I + CR = ET + DP + RO (9) 
+where P is the precipitation (mm). I is the irrigation applied (mm). CR is 
+the capillary rise from the groundwater table (mm). ET is the evapo -
+transpiration (mm), which includes both evaporation from the soil ( Es ) 
+and transpiration by the crop ( Tr ). DP is the deep percolation (mm), 
+which is the drainage below the root zone. RO is the surface runoff 
+(mm). 
+B = WP ×
+∑
+Tr (10) 
+where B is the above-ground biomass (kg.m
+-
+²), WP is the water pro -
+ductivity (kg of biomass produced per unit of water transpired, typically 
+kg.m
+-
+² per mm), Tr is the actual crop transpiration (mm). 
+Fig. 4. Schematic representation and functional relationships of AquaCrop model components; I: Irrigation, Es: Soil Evaporation, Tr: Canopy Transpiration, P: 
+Precipitation, RO: Surface Runoff, gs: Stomatal conductance, CO2: Atmospheric carbon dioxide concentration, HI: Harvest Index, WP: Water Productivity, Ks: Stress 
+Coefficient, FC: Field Capacity, RAW: Readily Available Water, TAW: Total Available Water, PWP: Permanent Wilting Point, adopted from Steduto et al. [ 74 ].
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+6 
+Y = HI × B (11) 
+where Y is the crop yield (kg.m
+-
+²), HI is the harvest index, which rep -
+resents the fraction of biomass converted to economic grain yield.
+The study uses the Python version implementation of the AquaCrop 
+model [ 68 ]. This model was calibrated for the R3 district based on the 
+work of [ 75 ]. The calibration targeted four main variables: canopy cover 
+(CC), actual crop evapotranspiration (ETcact), total soil water content 
+(TWC), and grain yield (GY). Input data were obtained from detailed 
+field experiments during two agricultural seasons (2002/2003 for cali -
+bration, 2003/2004 for validation). Daily meteorological variables 
+including air temperature, solar radiation, relative humidity, wind 
+speed, and rainfall, soil properties (clay-loam texture, field capacity, 
+wilting point), and technical itineraries (sowing dates, irrigation, and 
+fertilization) were used as model inputs.
+The parameter adjustment strategy involved fine-tuning both con -
+servative (base and upper air temperatures, WP*, HI ₀ ) and non- 
+conservative parameters (canopy growth coefficient CGC, canopy 
+decline coefficient CDC, rooting depth Zx, water stress response 
+thresholds Pexp, Psto, Psen). Canopy cover was calibrated based on 
+hemispherical canopy photographs measurements, while ETcact was 
+validated using data sourced from an Eddy Covariance system. TWC 
+measurements were taken at multiple soil depths and GY was deter -
+mined from in-field yield sampling. Calibration was conducted using 
+three fields (C1-C3), while validation was performed on six independent 
+plots (V1-V6) under varying sowing dates and irrigation regimes.
+As a result, for the calibration fields, the mean bias error (MBE) was 
+  4.6% for CC,   0.23 mm.day
+-1 
+for ETcact, 17.56 mm for TWC, and 0.05 
+tha
+-1 
+for GY and the Nash – Sutcliffe efficiency (NSE) values were close to 
+1.0 for CC and GY.
+The calibrated model is, then, integrated into the R3 digital twin 
+(DT) to simulate the growing season for all fields simultaneously, 
+tracking daily crop growth and water fluxes. This integration enables 
+water distribution (irrigation round) when the water stress coefficient 
+( Ks ) reaches a threshold of 0.7, which was also obtained based on ex -
+periments in the region [ 76 , 77 ]. The Ks starts with a coefficient of 1 (no 
+stress), indicating that the depletion ( Dr ), which is the current water the 
+crop has extracted from the soil, is less than readily available water 
+( RAW ), the amount of water the crop can access without experiencing 
+water stress. If Dr exceeds RAW , the Ks decreases based on the difference 
+between total available water in the soil profile ( TAW ) and Dr ( Eq. (12) ). 
+Ks =
+⎧
+⎨
+⎩
+1 , if Dr < RAW
+TAW   Dr
+TAW   RAW
+, if Dr ≥ RAW
+(12) 
+where Dr is the depletion, TAW is the total available water, RAW is the 
+readily available water.
+The date corresponding to this Ks threshold is recorded for all fields, 
+and the date of the first irrigation round for the entire R3 is determined 
+when 5% of the fields reach the threshold. The percentage of 5% ac -
+counts also for areas to prevent small agricultural fields from dispro -
+portionately affecting the global irrigation round date. At the end of the 
+season, the R3 DT estimates the potential yield and seasonal irrigation 
+requirements, which are needed as input for next optimization steps. 
+Economic factors were not considered in this study, as agricultural 
+markets are inherently stochastic and influenced by supply, demand, 
+and other external variables.
+The second part of the R3 DT is the graph-based representation of the 
+R3 OCIS. This later consists of three types of channels based on their 
+conveyance capacity: primary (P), secondary (S), and tertiary (T), and is 
+modeled as a directed, weighted, and acyclic graph G = ( V , E ) , where: 
+• V = { r , v
+1
+, v
+2
+, … , v
+n
+} represents the set of nodes, including virtual 
+junctions and terminal nodes, where r is the root node corresponding 
+to the main canal inlet (R3P2). The terminal nodes (leaves) 
+correspond to field outlets and are weighted by the areas of the 
+agricultural fields irrigated by their corresponding channels.
+• E ⊆ V × V represents edges corresponding to channel segments, each 
+directed from upstream to downstream.
+• Each edge ( i , j ) ∈ E has a weight c
+ij
+> 0, denoting the canal capacity 
+(L ⋅ s ⁻ ¹) and its name.
+For each field outlet f ∈ V
+F
+, the available discharge is Q
+f
+( t ) at time t 
+is constrained by the smallest capacity along its hydraulic path from the 
+main canal to the outlet ( Eq. (13) ). 
+0 ≤ Q
+f
+( t ) ≤ min
+( i , j )∈ P ( r → f )
+c
+ij
+(13) 
+where P ( r → f ) denotes the set of channel segments along the path, and 
+c
+ij 
+is the flow capacity of each segment. This ensures that the discharge 
+delivered to any field does not exceed the most restrictive capacity along 
+its route, maintaining realistic hydraulic flow limits within the OCIS of 
+R3 DT.
+This tree-based graph enables a simulation of simplified seasonal 
+operation. However, the current version of the model does not explicitly 
+account for dynamic flow routing, such as time-dependent flow delays, 
+infiltration, or evaporation losses along canals. This abstraction allows 
+us to focus on strategic seasonal planning and computational efficiency. 
+This point will be taken into account in future work, given the impor -
+tance of such dynamics in real-world irrigation systems [ 8 , 78 ]. Future 
+developments will incorporate more detailed hydraulic modeling to 
+enhance realism, including dynamic flow solvers such as CANALMAN 
+[ 79 , 80 ] or HEC-RAS [ 81 , 82 ], which are specialized in modeling rivers 
+and open channels and testing control strategies in the OCIS context.
+The tree-based representation of the OCIS network is then coupled 
+with the calibrated AquaCrop, where spatially distributed crop water 
+demands were mapped to agricultural fields. This structure enables 
+simulation of hydraulic constraints during irrigation scheduling, where 
+primary canals branch into secondary and tertiary canals to deliver 
+water across the district. Eqs. (14) and (15) repesent the explicit 
+formulation of Eq. (13) as flow rate constraints that must be satisfied 
+during simulating OCIS by the R3 DT. 
+Q
+secondary
+i
+≤ Q
+primary
+, ∀ i = 1 , 2 , … , n (14) 
+where Q
+secondary
+i 
+is the flow rate of the i -th secondary canal, and Q
+primary 
+is the flow rate of the primary canal. 
+Q
+tertiary
+ij
+≤ Q
+secondary
+i
+, ∀ i = 1 , 2 , … , n , j = 1 , 2 , … , m
+i
+(15) 
+where Q
+tertiary
+ij 
+is the flow rate of the j -th tertiary canal connected to the 
+i -th secondary canal, Q
+secondary
+i 
+is the flow rate of the i -th secondary 
+canal, n is the number of secondary canals, m
+i 
+is the number of tertiary 
+canals connected to the i -th secondary canal ( Fig. 5 ).
+3.3. Reinforcement learning approach
+Adjusting sowing dates for all R3 district agricultural fields while 
+balancing maximal yield and optimal use of the water distribution sys -
+tem is a sequential optimization problem involving stochasticity (un -
+certainty) during each step, making it suitable for reinforcement 
+learning approaches. It also meets the Markov property [ 83 ], which 
+provides the mathematical framework for solving any reinforcement 
+learning problem. This property requires that the future is conditionally 
+independent of the past given the present ( Eq. (16) ). 
+P ( s
+t + 1
+= x | s
+t
+= x
+t
+, s
+t   1
+= x
+t   1
+, … , s
+0
+= x
+0
+) = P ( s
+t + 1
+= x | s
+t
+= x
+t
+) (16) 
+where P is the probability function.
+The study uses the deep deterministic policy gradient (DDPG) algo -
+rithm [ 52 ], a model-free, off-policy reinforcement learning method that 
+combines the strengths of deep learning and deterministic policy 
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+7 
+gradients. The R3 DT serves as the environment with which the DDPG 
+agent interacts ( Fig. 6 ).
+A state in this environment is the crop yield of 32 agricultural fields 
+and the corresponding water demand resulting in a state vector of 64 
+elements. During learning, the DDPG agent uses two neural networks: an 
+actor network (AN) and a critic network (CN) ( Fig. 7 ).
+The AN takes the 64-dimensional state vector as input (yield and 
+water demand per field) and outputs a 32-dimensional continuous 
+action vector (sowing date decisions). The CN accepts a concatenated 
+96-dimensional input (state + action) and outputs a scalar Q-value. 
+These dimensions are automatically inferred from the R3 DT environ -
+ment setup and align with the optimization task structure.
+Both AN and CN consist of two 128-neurons fully connected hidden 
+layers, using ReLU activation functions. For exploration, an Ornstein- 
+Uhlenbeck (OU) [ 84 ] noise process was employed ( θ = 0.15, σ = 0.2, 
+μ = 0), offering temporally correlated exploration suitable for the 
+Fig. 5. The R3 gravity irrigation network as weighted tree; weights are canals ’ names and capacity, and leaves are areas in hectares.
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+8 
+agricultural time-based continuous action space, which is sowing dates 
+distributions. Key hyperparameters included, for both architectures, a 
+learning rate (LR) of 1e-4, a discount factor (DF) γ of 0.99, batch size of 
+64, a replay buffer size of 1e6, and a soft update parameter τ of 0.005, 
+and Adam as the optimization algorithm.
+The hyperparameter settings follow standard practices in DRL ap -
+plications involving continuous action spaces and long-horizon decision- 
+making from literature [ 50 , 52 ] including the original DDPG paper [ 85 ]; 
+which established a LR of 1e-4 and DF of 0.99 as a stable setting for such 
+action spaces. The studies agreed that (i) smaller learning rates improve 
+convergence stability and prevent oscillation losses of both AN and CN, 
+and (i) a DF of 0.99 balances immediate and future rewards, which 
+helped in our study to capture the cumulative effects of decisions over 
+the full growing season.
+During the learning process, the AN recommends an action a
+t
+, a new 
+sowing date distribution, based on the observed current state s
+t
+. The R3 
+DT simulates then the agricultural season, yielding a new state s
+t + 1 
+and a 
+reward r
+t 
+based on the objective function ( Eq. (5) ). The experience ( s
+t
+,
+a
+t
+, r
+t
+, s
+t + 1
+) is stored in a memory replay buffer, which randomly 
+samples historical records to feed the two neural networks, enabling 
+them to update their weights. The CN updates by minimizing the tem -
+poral difference (TD) error, which is the difference between the pre -
+dicted Q-value and the target Q-value ( Eq. (17) ), while the AN is 
+updated using the gradient of the Q-value with respect to the action 
+provided by the CN. This helps the AN learn which actions lead to better 
+long-term rewards. 
+y
+t
+= r
+t
++ γ Q
+target
+( s
+t + 1
+, a
+t + 1
+) (17) 
+where y
+t 
+is the target Q-value, r
+t 
+is the reward at time step t , γ is the 
+discount factor, and Q
+target
+( s
+t + 1
+, a
+t + 1
+) is the Q-value estimated by the 
+target critic network for the next state-action pair. The use of the reply 
+buffer and the concept of target networks for both AN and CN improves 
+and stabilizes the learning process.
+Over time, the DDPG agent refines its policy to choose optimal 
+spatiotemporal distribution of sowing dates.
+Fig. 6. The deep reinforcement learning agent interactions with R3 digital twin.
+Fig. 7. The Actor-Critic networks in the deep deterministic policy gradient algorithm.
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+9 
+3.4. Genetic algorithms approach
+Genetic algorithms (GA) [ 86 ] belong to the category of evolutionary 
+algorithms (EA), which are a subset of metaheuristic optimization al -
+gorithms. These algorithms are used for solving complex optimization 
+problems where traditional mathematical and deterministic approaches 
+may be inefficient or infeasible. Metaheuristic optimization techniques, 
+such as GA, simulate natural processes like evolution and adaptation to 
+explore large solution spaces and find optimal or near-optimal solutions. 
+EA, in particular, use mechanisms inspired by biological evolution, 
+including selection, crossover, mutation, and reproduction, to evolve 
+solutions over generations.
+In this study, GAs are used to optimize the spatiotemporal distribu -
+tion of sowing dates constrained with total crop yield and water con -
+sumption ( Fig. 8 ). Each chromosome represents a potential 
+spatiotemporal distribution, with each gene corresponding to the sow -
+ing date of an individual agricultural field. GAs begin by generating an 
+initial population of randomly created 15 chromosomes, each repre -
+senting a different sowing date distribution. These chromosomes are 
+evaluated using a fitness function, which corresponds to the objective 
+function of Eq. (5) . After simulating the agricultural season based on the 
+R3 DT, a rank-based selection process is applied, giving a higher prob -
+ability of being selected for crossover to better-performing chromo -
+somes. During the crossover stage, a single-point crossover is performed, 
+where two selected parent chromosomes exchange genetic material 
+(sowing dates) after a randomly chosen point, generating new offspring. 
+Next, mutation is applied to 4% (~1 chromosome) of the population, 
+introducing random changes to individual sowing dates to maintain 
+genetic diversity and avoid premature convergence to local maximal 
+solutions. This 4% mutation rate, along with the use of single-point 
+crossover, was selected based on empirical experimentation. The study 
+tested multiple mutation rates (4%, 8%, 16%, and 32%) and observed 
+that the 4% configuration consistently produced the best results in terms 
+of fitness. The new generation of chromosomes is then re-evaluated, and 
+the selection, crossover, and mutation process continues over 100 gen -
+erations. The final solution is the chromosome with the best fitness 
+score, representing the optimal spatiotemporal distribution of sowing 
+dates.
+3.5. Computational setup and software environment
+The study uses the high-performance computing (HPC) called 
+"SIMLAB", a cluster hosted in Mohammed VI Polytechnic University, 
+Benguerir in Morocco and consist of various types of servers including 
+PowerEdge R730xd, R640, R740, and R430, each with specific processor 
+and memory (RAM and Cache memory) configurations. The cluster is 
+also equipped with GPUs accelerators such as NVIDIA Tesla P40 and 
+Tesla V100. For connectivity, SIMLAB uses InfiniBand (FDR) with a 
+speed of 56GB/s and an Ethernet with a speed of 10GB/s, enabling 
+efficient data transfer.
+The cluster uses the Red Hat Enterprise Linux as an operating system 
+and offers various pre-installed libraries. The slurm software ecosystem 
+is used as middleware to transfer scripts from the frontend to the 
+backend of the cluster, which are the computation nodes. In addition, 
+the study uses the MobaXterm software for establishing SSH and FTP 
+connections to transfer files, data and codes from the local desktop. In 
+this latter, the code is developed using Python 3.10 programming lan -
+guage, along with Anaconda, to manage packages and dependencies 
+including PyTorch [ 87 ], PyGAD [ 88 ], Gym [ 89 ], stable_basline [ 90 ], 
+Data Science Toolkit (DST) [ 91 ], scikit-learn [ 92 ], ClimateFiller [ 67 ], 
+and their dependencies, for data preprocessing and model development.
+4. Results and discussion
+4.1. Comparing deep reinforcement learning approach and genetic 
+algorithms
+The deep reinforcement learning agent, trained for 1000 epochs on 
+the R3 digital twin (DT), was saved in local file for future use in infer -
+ence mode without the need for retraining. During training, the agent 
+initially had very low rewards, as actions are taken randomly for the first 
+100 epochs, which is set as a hyperparameter, enabling the agent to 
+Fig. 8. The flowchart of the genetic algorithms approach for optimizing sowing date distribution.
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+10 
+explore the environment and collect sufficient data for the replay buffer 
+memory (RBM).
+The exploitation versus exploration is important for the agent, and a 
+crucial concept in DRL in general. It is found and proven that allowing 
+the agent to take random actions in trial-and-error approach enables the 
+agent to discover different states of the environment by letting him 
+launch random actions following random policy. In R3 DT, this corre -
+sponds to experimenting with various sowing dates across seasons, 
+covering a wide range of possible combinations.
+Starting epoch 101, the agent learning process starts. This involved 
+training the two neural networks, AN and CN, using the sampled data 
+stored in the RBM. The agent ’ s learning curve, consequently, began to 
+change ( Fig. 9 ). The reward curve showed exponential growth up to 
+epoch 152, after which it exhibited a decline reaching a value of   2.14 
+in epoch 232. The reward curve showed an exponential increase again 
+until epoch 336 reaching a positive value of 1. In the remaining epochs, 
+a pattern of decrease followed by exponential growth and then a stable 
+increase is observed. The final reward value reaches 1.24 by epoch 1000.
+The AN loss ( Fig. 10 a) displayed a fluctated decrease, reaching a 
+minimum value of   4 by epoch 1000. On the other hand, the CN losses ’ 
+curve ( Fig. 10 b) experienced an exponential decline until epoch 184, 
+after which a small increase is observed until epoch 768 then the curve 
+continued to decrease, with some fluctuations, until epoch 1000, where 
+it settled at a loss value of 1.64.
+For GA, the fitness curve reveals prolonged stagnation at multiple 
+plateaus ( Fig. 11 ), starting at 3.884, followed by a small improvement to 
+3.939, and finally stabilizing at 4.020. These plateaus suggest that the 
+GA struggled with limited exploration and may have prematurely 
+converged to suboptimal solutions. This convergence to a local 
+maximum indicates that the GA was unable to escape this local opti -
+mum, even with a mutation rate of 4%, which means that at least one 
+gene, representing a sowing date in the distribution, is changed in an 
+unpredictable way to help GA moves beyond the local maximum.
+According to the reward and fitness functions, the DRL approach 
+demonstrated its ability to learn the dynamics of the environment, 
+whereas the GA approach stagnated at a local optimum. Future im -
+provements, such as increasing mutation rates, enhancing crossover 
+strategies, and adjusting population size, could enhance exploration and 
+help prevent stagnation in GA.
+To assess the robustness and stability of the two models, standard 
+deviation bands (gray shaded area) and 95% confidence intervals (red 
+shaded area) were included in Figs. 9 and 11 . These visual indicators, 
+computed from 30 independent runs, reveal that GAs exhibited higher 
+variability across runs. In contrast, the DDPG agent showed more 
+consistent learning behavior, as evidenced by its narrower confidence 
+bands.
+Additionally, in terms of computational cost, using the HPC 
+described in Section 3.5 , GA required more time, taking 122,314 s (1 
+day, 9 h, 58 min, and 34 s) for the 100 generations, whereas the DDPG 
+agent was trained for 31,814 s (8 h, 50 min, and 14 s.) for the 1000 
+epochs, as reported in Table 1 . Beyond runtime efficiency, the DDPG 
+agent demonstrates several practical advantages. As shown in Table 1 , it 
+achieved a higher WUE (1.95 vs. 1.93), maintained full hydraulic 
+feasibility with zero constraint violations, and resulted in no deficit 
+fields. In contrast, the five hydraulic violations produced by GA render 
+its proposed scenarios technically infeasible for real-world application, 
+even if the algorithm achieves a slightly higher crop yield during sim -
+ulations. These outcomes highlight the robustness of the agent in man -
+aging resource distribution under constraints.
+Furthermore, a key advantage of the DDPG agent lies in its gener -
+alization capability and reusability benefiting from the Transfer 
+Learning approach: once trained and learned the dynamics of the DT, the 
+agent can be saved and deployed across different scenarios or seasons 
+without retraining. This makes the data-driven agent particularly suit -
+able for operational integration and scaling to other regions. Retraining 
+is only required if major environmental or system-level changes occur, 
+or if further performance gains are desired. In contrast, GA requires 
+retraining from scratch for every new optimization instance, which 
+significantly limits its scalability and practical utility in dynamic agri -
+cultural settings.
+To statistically validate the performance differences between GA and 
+DDPG, the study conducted a one-way ANOVA, which was performed on 
+WUE results obtained from 30 independent executions of the DDPG and 
+GA optimization runs. The analysis revealed a statistically significant 
+difference (F-statistic = 6.31, p-value = 0.0148 < 0.05), confirming the 
+superior performance of the DDPG agent over GA at the 5% significance 
+level. A summary of the ANOVA results is presented in Table 2 .
+4.2. Impact of sowing dates on water needs and crop yields
+To evaluate the impact of sowing dates on both crop yield and water 
+needs, the study compared two fixed-date scenarios (October 30 and 
+Fig. 9. The evolution of reward signals curve over 1000 epoch of training the deep deterministic policy gradient agent with standard deviation and 95% confidence 
+intervals bands.
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+11 
+November 1) with two adaptive sowing strategies recommended by the 
+DDPG agent and the GA.
+The maps of Fig. 12 show crop yield distributions under the two 
+spatiotemporal distributions of sowing dates of November 1 and the 
+agent recommendation. In the agent recommendation, an increase is 
+observed across all crop yield classes, with the minimum yield rising 
+from 91 to 100 tons. Additionally, the number of agricultural fields 
+belonging to the highest crop yield class [691 – 1550] has increased. 
+Instead of the maximum yield being concentrated in a few fields, as seen 
+in the November 1 scenario, the yield distribution is more spatially 
+balanced, reflecting an improved overall distribution of crop 
+productivity.
+According to Table 3 , the fixed-date strategies resulted in lower total 
+yields (13.522 – 13.569 tons) and higher numbers of deficit fields 
+(17 – 22), despite having the lowest seasonal irrigation depths (350 – 365 
+mm). These results suggest that sowing at the same date leads to 
+simultaneous peak water demand, resulting in the same seasonal irri -
+gation depth requirement of 350 mm ( Fig. 12 b) for all plots, which 
+Fig. 10. Loss curves of Actor (a) and Critic (b) deep neural networks during training of the intelligent agent.
+Fig. 11. Fitness evolution over 100 generations in genetic algorithms with standard deviation and 95% confidence intervals bands.
+Table 1 
+Performance comparison between GA and DDPG for spatiotemporal optimiza -
+tion of sowing dates.
+Criterion DDPG agent Genetic Algorithms
+Optimization 
+approach
+Learn the policy via reward 
+maximization
+Evolutionary search for best 
+individual
+Exploration 
+Strategy
+Ornstein-Uhlenbeck noise Stochastic mutation and 
+crossover
+Training Time 
+(HPC)
+8 h 50min 33 h and 59 min
+WUE (kg.m
+-3
+) 1.95 1.93
+Number of Deficit 
+Fields
+0 5
+Hydraulic 
+Feasibility
+Maintained Partial (some constraint 
+violations)
+Adaptability High (can generalize with 
+retraining or fine-tuning)
+Medium (must re-evolve 
+solutions)
+Scalability to Larger 
+Systems
+High (once trained) Lower (retraining cost 
+scales with problem size)
+Table 2 
+ANOVA comparison of Water Use Efficiency (WUE) between the DDPG and GA 
+optimization approaches.
+Metric GA Mean ±
+Std Dev
+DDPG Mean ±
+Std Dev
+F- 
+Statistic
+P- 
+Value
+Significance
+Score 1.5776 ±
+0.0748
+1.6243 ±
+0.0664
+6.3104 0.0148 Yes
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+12 
+exceeds the hydraulic capacity of the OCIS and causes water stress in 
+multiple plots. While both fixed-date strategies exhibit a higher WUE 
+numerically (2.26 and 2.14 for November 1 and October 30, respec -
+tively.), these values are misleading. The two approaches violate hy -
+draulic capacity constraints by triggering simultaneous peak demands, 
+leading to widespread irrigation deficits (17 and 22 deficits, for 
+November 1 and October 30, respectively.). Consequently, the recom -
+mended strategies are not feasible in real-world conditions. In contrast, 
+the DDPG recommendation, though using more water overall, elimi -
+nates deficits entirely (0 deficit) ( Table 3 ).
+In addition, both adaptive strategies demonstrated better alignment 
+between water availability and crop needs by adjusting the sowing dates 
+distribution. The DDPG agent ’ s recommendation achieved a total yield 
+of 14.206 tons, a 4.69% increase over the November 1 baseline, while 
+eliminating all irrigation deficits and maintaining a WUE of 1.95 kg.m
+-3
+. 
+Although the GA approach yielded a slightly higher crop output (14.248 
+tons), it incurred more water use (425 mm vs. 420 mm) and resulted in 
+five fields still experiencing deficits, with a marginally lower WUE of 
+1.93 kg.m
+-3
+.
+These findings demonstrate the superior performance of the DDPG 
+agent in achieving a balanced trade-off between maximizing yield and 
+maintaining hydraulic feasibility and water efficiency. They also un -
+derscore the importance of adaptive sowing dates strategies in 
+improving OCIS performance under water-constrained conditions.
+Regarding the water stress coefficient (Ks), Fig. 13 illustrates the 
+spatial distribution of Ks for three scenarios: same-day sowing dates, 
+random sowing dates, and the agent-recommended sowing dates. In the 
+same-day sowing scenario, all fields had a uniform Ks of 0.68 on the date 
+of the first irrigation round, indicating simultaneous water stress across 
+R3 district. The random sowing date distribution introduced spatial 
+variability in Ks, with some fields falling below the threshold of 0.7 
+while others remained unstressed. In contrast, the agent ’ s recommen -
+dation mimics a round-robin strategy by adjusting sowing dates to 
+prevent overlapping water needs. This approach resulted in only a few 
+fields experiencing a Ks below the threshold during the first irrigation 
+Fig. 12. Spatial distribution of water needs (WN) and crop yield (CY) classes under fixed sowing date (FSD) and agent-recommended sowing date distribution (RSD): 
+(a) WN classes for FSD, (b) CY classes for FSD, (c) WN classes for RSD, (d) CY classes for RSD. Legends indicate the class intervals in mm or tons, with colors ranging 
+from blue (lowest values) to red (highest values).
+Table 3 
+Comparison between fixed sowing date scenarios and the agent-recommended 
+sowing dates distribution.
+Sowing 
+dates 
+scenario
+November 
+1
+October 
+30
+Agent ’ s 
+recommendation
+Genetic 
+Algorithms 
+recommendation
+Total crop 
+yield 
+(tons)
+13.569 13.522 14.206 14.248
+Water 
+Needs of 
+the1st 
+Irrigation 
+Round 
+(m
+3
+)
+2.659.993 3.077.075 13.676 1.445.050
+Seasonal 
+Irrigation 
+(m
+3
+)
+6.070.617 6.320.610 7.268.616 7.355.629
+Depth (mm) 350 365 420 425
+Water Use 
+Efficiency 
+(kg.m
+-3
+)
+2.26 2.14 1.95 1.93
+Number of 
+Deficit
+17 22 0 5
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+13 
+round, demonstrating improved water stress management.
+Overall, according to the interpretation and analysis of the obtained 
+visual and quantitative results, the DDPG agent ’ s recommended sowing 
+dates emerge as the optimal solution, balancing water needs, crop yield, 
+and compliance with hydraulic constraints. The agent ’ s strategy ach -
+ieves a higher total crop yield of 14,206 tons, representing an increase of 
+approximately 4.69%.
+4.3. Implications and limitations of the study
+Intelligent agents are believed to be driving us into the next era of 
+artificial intelligence, leading toward super artificial intelligence [ 93 ], 
+where their decisions in critical domains are trusted and widely adopted. 
+Achieving this goal is challenging and requires an integrated, 
+multi-disciplinary effort [ 94 ]. In this context, this study takes a step 
+toward the use of intelligent agents to address real-life decision-making 
+problems, particularly in agriculture. The DDPG agent demonstrated 
+promising capabilities in learning the dynamics of the R3 DT, effectively 
+learning to optimize spatiotemporal sowing dates that maximize total 
+crop yield and minimize water needs in R3 district, achieving these 
+outcomes more efficiently than traditional approaches such as GA.
+This proposed framework can be used by district managers as 
+decision-support tool to plan sowing and irrigation strategies more 
+effectively at the beginning of agricultural seasons. By integrating his -
+torical data, such as weather time series and soil carachteristics.
+The proposed R3 DT will not only assist the agent in optimizing 
+sowing dates within the context of OCIS but will also act as a virtual 
+laboratory. This digital twin can be endlessly explored and tested to 
+refine agricultural practices at both farm- and regional- scales, enabling 
+the analysis of ’ what-if ’ scenarios before implementing them in the field.
+Despite the promising results, the DDPG agent deployment remains 
+challenging, which is common in the research field of reinforcement 
+learning. Intelligent agents are usually trained in a simulated environ -
+ment that may not perfectly reflect real-world conditions, a problem 
+known as the simulation-to-real (sim2real) gap. This gap contradicts a 
+core principle of machine learning stating that training and testing 
+environment, or data, should have the same distribution [ 95 , 96 ]. To fill 
+this gap, enhancing the R3 DT is essential and represents a key direction 
+for future research built upon this study. These enhancements involve 
+integrating and fusing data from various sources, such as satellites, 
+drones, sensors installed on-field, and outputs from physics-based 
+models to better understand and characterize each component of the 
+plant-soil-atmosphere continuum. Data fusion techniques and its related 
+applications such as downscaling [ 97 ], gap-filling [ 98 – 100 ], and 
+disaggregation are an emergent field, and gave promising results, in 
+environmental science, especially when combined with new architec -
+tures of deep learning. This will make the R3 DT a rich source of 
+high-quality data which is required to enable the generation of diverse 
+scenarios of factors impacting technical itineraries, strengthening the 
+agent ’ s learning and making it more robust for real-world deployment.
+Furthermore, the practical implementation of the framework re -
+quires additional efforts in data integration, stakeholder coordination, 
+and scenario-based risk assessment to ensure its reliability under diverse 
+conditions. The success of implementing the proposed framework de -
+pends not only on its technical robustness but also on socio-economic 
+and institutional factors that strongly influence its adoption in real- 
+world irrigation schemes. For instance, farmers may resist recom -
+mended adaptive sowing scenarios if they perceive potential risks to 
+crop yield or end-of-season net income. The volatility of market prices 
+and their seasonal fluctuations, driven by supply and demand, often 
+favor early sowers, creating economic imbalances. To be mitigated, such 
+challenges need the involvement of different stakeholders to establish 
+robust insurance, compensation schemes, subsidies, tax incentives and 
+provide institutional guarantees against possible losses resulting from 
+the recommended adaptive scenarios. Stakeholders ’ involvement, 
+including research institutions, agricultural extension services, and 
+basin agencies, will be key to building a system founded on trust and 
+social cohesion, and may facilitate the adoption of the collective intel -
+ligence approach that serves the broader interest of the entire irrigation 
+district rather than the individual short-term gains of each farmer.
+In addition, the current version of the framework does not account 
+for the risks associated with unexpected weather conditions, such as hot 
+or wet years that deviate from historical averages. A hot year could lead 
+to higher water demand and reduced yields, while a wet year might 
+cause overestimation of irrigation needs, leading to water wastage. 
+Developing scenarios within the R3 DT to simulate and prepare for such 
+extremes would make the system more robust. In this sense, future work 
+will build on recent advances in generative artificial intelligence, 
+particularly for weather simulation, by developing and integrating a 
+Transformer-based weather generator [ 101 – 103 ] into the R3 DT. This 
+integration aims to enhance the system ’ s stochasticity by generating 
+diverse weather scenarios during agricultural season simulations, 
+thereby improving the agent ’ s adaptability to variable environmental 
+conditions.
+However, this integration presents several challenges, particularly 
+regarding computational feasibility and data requirements. The new era 
+of GenAI models trained in a self-supervised manner (SSL) requires large 
+amounts of data to achieve high performance [ 104 ], especially for 
+high-resolution generation. This is a major challenge in developing re -
+gions such as Africa, where data scarcity remains a reality [ 105,106 ]. 
+The available AWS networks are limited in both spatial coverage and 
+temporal continuity and suffer from missing data and gaps when 
+available [ 67 ]. One possible solution is to leverage advances in rean -
+alysis datasets [ 107 – 110 ], which combine the strengths of Numerical 
+Weather Prediction models (NWP) calibrated with in-situ observations to 
+provide a complete and consistent spatiotemporal representation of a 
+given region or globally.
+Models such as [ 111 ], trained in SSL on ERA5-Land products, have 
+demonstrated the ability to efficiently adapt to 0.1
+◦
+spatial resolution 
+and even surpass the forecasting skill of multiple NWP models under 
+Fig. 13. Spatial distribution of the water stress coefficient (Ks) across the 32 plots during the first irrigation round for the three scenarios: (a) fixed sowing on 
+November 1, (b) random sowing, and (c) agent-proposed sowing. The color legend reflects the range of Ks values, from 0 (severe stress) to 1 (no stress). Plots with Ks 
+values below the threshold of 0.7 are considered under water stress and are more likely to experience irrigation deficits.
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+14 
+operational evaluation protocols. However, GenAI models often consist 
+of billions of parameters to be used either for direct inference or 
+fine-tuning, making their in-farm deployment difficult due to modest 
+computational settings [ 104,112 ]. These models typically require sub -
+stantial computational resources, specifically powerful clusters of GPUs.
+One potential approach to overcome these limitations is through 
+knowledge distillation [ 113,114 ], where smaller, efficient models are 
+trained to replicate the performance of larger models. Recent studies 
+have demonstrated the effectiveness of this approach in other fields 
+[ 115,116 ], for instance, the development of efficient Small Language 
+Models (Belcak et al., 2025) capable of running in low-resource envi -
+ronments. Similar strategies could help reduce both the computational 
+and data demands for building and integrating a weather generator 
+within the proposed R3 DT framework.
+Also, while the proposed framework demonstrated its efficacy at the 
+R3 district scale, scaling it to larger or different agricultural regions 
+introduces several challenges. These include heterogeneity in agro- 
+environmental conditions, increased computational demands, and 
+more complex canal network topologies. Additionally, the institutional 
+and socio-economic variability across regions may influence the appli -
+cability of a centralized optimization approach. Future work will 
+address these challenges by extending the DT to support cyclic networks 
+and exploring multi-agent coordination frameworks for broader-scale 
+deployment.
+Finally, the study focuses on one specific crop, wheat, a well-studied 
+crop by previous research conducted in the region [ 117 – 122 ]. Future 
+direction will allow the agent to choose from a diverse crop basket, 
+resulting in spatial heterogeneous crop distribution. This will include 
+the support for perennial crops such as Olive Trees, Almonds, Pistachio 
+and Grappe. The digital twin structure is modular by design, making it 
+flexible to replace or expand the CSM module for robust simulations for 
+a specific type of crop as needed. In this sense, future work will focus on 
+including and assessing various CSM such as the CROPWAT 8.0 [ 123 ], 
+STICS [ 124 ], DSSAT [ 125 ], or hybrid machine learning models [ 126 ]. 
+Even though the CSM used, AquaCrop, has expanded its capability to 
+simulate perennial crop dynamics starting version 6.0 with few studies 
+showing promising results. For instance, Er-Raki et al. [ 127 ] evaluated 
+the model for table grapes in Mexico and [ 128 ] tested the model for 
+Olive tree in Italy.
+5. Conclusion
+In this paper, a deep reinforcement learning agent and genetic al -
+gorithms were evaluated for optimizing the spatiotemporal distribution 
+of sowing dates in the context of an open-channel irrigation system in 
+the R3 irrigated area, Morocco. Both optimization approaches utilized a 
+proposed digital twin (DT) that simulates observed agricultural practices 
+in R3 district. While the genetic algorithm scenario showed a slight in -
+crease in total crop yield for all R3, its violation of OCIS constraints 
+rendered it infeasible compared to the intelligent agent ’ s recommen -
+dation. The agent demonstrated its ability to learn the dynamics of the 
+R3 DT, reflected by an increasing trend in reward signals. The agent ’ s 
+recommendation improved yield by 4.69% compared to the uniform 
+sowing date scenario, consumes less water than GA-recommended sce -
+nario, while adopting a strategy that prevents simultaneous water stress 
+in the fields, effectively aligning water availability with crop demand. In 
+future work, the study will increase the agent ’ s degrees of freedom by 
+incorporating heterogeneous crops and enabling real-time, bidirectional 
+data integration to transition from a digital model to a fully functional 
+Digital Twin of the R3 district.
+Funding
+No funding was received to assist with the preparation of this 
+manuscript.
+CRediT authorship contribution statement
+Chouaib El Hachimi: Writing – review & editing, Writing – original 
+draft, Visualization, Validation, Software, Methodology, Formal anal -
+ysis, Data curation, Conceptualization. Salwa Belaqziz: Writing – re -
+view & editing, Visualization, Validation, Supervision, Software, 
+Methodology, Data curation, Conceptualization. Saïd Khabba: Writing 
+– review & editing, Supervision, Methodology, Conceptualization. 
+Hasan Karjoun: Writing – review & editing, Validation, Methodology, 
+Conceptualization. Mohamed Hakim Kharrou: Writing – review & 
+editing, Supervision, Methodology, Conceptualization. Bouchra Ait 
+Hssaine: Writing – review & editing, Supervision, Methodology. Salah 
+Er-Raki: Writing – review & editing, Methodology. Andre Daccache: 
+Writing – review & editing, Visualization, Validation, Supervision, 
+Methodology. Abdelghani Chehbouni: Writing – review & editing, 
+Supervision, Methodology, Conceptualization. Qihao Weng: Writing – 
+review & editing.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgement
+This study was supported by and conducted within the Center for 
+Remote Sensing Applications (CRSA) ( https://crsa.um6p.ma ), at the 
+Mohammed VI Polytechnic University (UM6P) ( https://www.um6p.ma ) 
+in Morocco in the context of the FIRMA project. Additionally, this 
+research has received funding from the Global STEM Professorship, 
+Hong Kong SAR Government (P0039329) and Hong Kong Polytechnic 
+University (P0046482), as well as a Hong Kong RGC grant (Ref. no. 
+15235524). Also, we would like to (1) thank the Moroccan Ministry of 
+Higher Education, Scientific Research and Innovation and the OCP 
+Foundation who funded this work through the APRD research program 
+(GEANTech). And (2) to recognize the contributions of ASSIWAT pro -
+jects in directing the outcomes of this research. (3) to thank researchers 
+from the African Geospatial Data Portal Frameworks For Science, 
+Capacity-Building And Decision-Making Purposes ” project between the 
+Center for Remote Sensing Applications (CRSA-UM6P) and the Massa -
+chusetts Institute of Technology (MIT), under grant agreement N
+◦
+89 
+(Accord specifique N
+◦
+89 entre OCP S.A et UM6P), for contributing to 
+this project. And (4) to thank the Tensift Observatory in the frame of the 
+SudMed project and the TREMA International Joint Laboratory ( https: 
+//www.lmi-trema.ma/ ) funded by the University Cadi Ayyad (UCA, 
+Morocco) and the French Research Institute for Development (IRD, 
+CESBIO Laboratory, France) for providing data used in this study. Also, 
+the experiments presented in this paper were carried out using the HPC 
+& IA platform supported by Mohammed VI Polytechnic University.
+Data availability
+Data will be made available on request.
+References
+[1] M.N. Anjum, M.J.M. Cheema, F. Hussain, R.S. Wu, Precision irrigation: 
+challenges and opportunities. Precision Agriculture: Evolution, Insights and 
+Emerging Trends, Academic Press Inc, 2023, pp. 85 – 101, https://doi.org/ 
+10.1016/B978-0-443-18953-1.00007-6 .
+[2] Y. Gamal, A. Soltan, L.A. Said, A.H. Madian, A.G. Radwan, Smart Irrigation 
+Systems: overview, IEEE Access (2023), https://doi.org/10.1109/ 
+ACCESS.2023.3251655 .
+[3] R.K. Rai, V.P. Singh, A. Upadhyay, Irrigation methods, Plan. Eval. Irrig. Proj. 
+(2017) 353 – 363, https://doi.org/10.1016/B978-0-12-811748-4.00010-8 .
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+15 
+[4] H. Cunha, D. Loureiro, G. Sousa, D. Covas, H. Alegre, A comprehensive water 
+balance methodology for collective irrigation systems, Agric. Water Manag. 223 
+(2019) 105660, https://doi.org/10.1016/J.AGWAT.2019.05.044 .
+[5] G. Frisvold, C. Sanchez, N. Gollehon, S.B. Megdal, P. Brown, Evaluating gravity- 
+flow irrigation with lessons from Yuma, Arizona, USA, Sustainability 10 (5) 
+(2018) 1548, https://doi.org/10.3390/SU10051548 . 2018, Vol. 10, Page 1548 .
+[6] M.H. Kharrou, M. Le Page, A. Chehbouni, V. Simonneaux, S. Er-Raki, L. Jarlan, 
+L. Ouzine, S. Khabba, G. Chehbouni, Assessment of equity and adequacy of water 
+delivery in irrigation systems using remote sensing-based indicators in semi-arid 
+region, Morocco, Water Resour. Manag. 27 (13) (2013) 4697 – 4714, https://doi. 
+org/10.1007/S11269-013-0438-5/FIGURES/9 .
+[7] C. Aspe, M. Jacqu ´e, Agricultural irrigation canals in southern france and new 
+urban territorial uses, Agric. Agric. Sci. Procedia 4 (2015) 29 – 39, https://doi.org/ 
+10.1016/J.AASPRO.2015.03.005 .
+[8] I. Mareels, E. Weyer, S.K. Ooi, M. Cantoni, Y. Li, G. Nair, Systems engineering for 
+irrigation systems: successes and challenges, Annu. Rev. Control 29 (2) (2005) 
+191 – 204, https://doi.org/10.1016/J.ARCONTROL.2005.08.001 .
+[9] C. Sanchis-Ibor, M. Ortega-Reig, A. Guillem-García, J.M. Carricondo, J. Manzano- 
+Ju ´arez, M. García-Moll ´a, 
+´
+A. Royuela, Irrigation post-modernization. farmers 
+envisioning irrigation policy in the region of Valencia (Spain), Agriculture 11 (4) 
+(2021) 317, https://doi.org/10.3390/AGRICULTURE11040317 . 2021, Vol. 11, 
+Page 317 .
+[10] A.M. Battikhi, A.H. Abu-Hammad, Comparison between the efficiencies of surface 
+and pressurized irrigation systems in Jordan, Irrig. Drain. Syst. 8 (2) (1994) 
+109 – 121, https://doi.org/10.1007/BF00881179/METRICS .
+[11] J. Martínez, J. Reca, Water use efficiency of surface drip irrigation versus an 
+alternative subsurface drip irrigation method, J. Irrig. Drain. Eng. 140 (10) 
+(2014) 04014030, https://doi.org/10.1061/(ASCE)IR.1943-4774.0000745/ 
+ASSET/7B6F38C3-173E-4E77-9C52-0AEAAE393E50/ASSETS/IMAGES/LARGE/ 
+FIGURE6.JPG .
+[12] S. Van der Kooij, M. Zwarteveen, H. Boesveld, M. Kuper, The efficiency of drip 
+irrigation unpacked, Agric. Water Manag. 123 (2013) 103 – 110, https://doi.org/ 
+10.1016/J.AGWAT.2013.03.014 .
+[13] P. Yang, L. Wu, M. Cheng, J. Fan, S. Li, H. Wang, L. Qian, Review on drip 
+irrigation: impact on crop yield, quality, and water productivity in China, Water 
+15 (9) (2023) 1733, https://doi.org/10.3390/W15091733 . 2023, Vol. 15, Page 
+1733 .
+[14] World Bank. (1995, June). Kingdom of Morocco water sector review. htt 
+ps://documents1.worldbank.org/curated/en/593081468756981890/pdf/multi 
+-page.pdf .
+[15] M.H. Kharrou, V. Simonneaux, S. Er-raki, M.Le Page, S. Khabba, A. Chehbouni, 
+Assessing irrigation water use with remote sensing-based soil water balance at an 
+irrigation scheme level in a semi-arid region of Morocco, Remote Sens. 13 (6) 
+(2021) 1133, https://doi.org/10.3390/RS13061133 . 2021, Vol. 13, Page 1133 .
+[16] S. Belaqziz, S. Khabba, M.H. Kharrou, E.H. Bouras, S. Er-Raki, A. Chehbouni, 
+Optimizing the sowing date to improve water management and wheat yield in a 
+large irrigation scheme, through a remote sensing and an evolution strategy- 
+based approach, Remote Sens. 13 (18) (2021) 3789, https://doi.org/10.3390/ 
+RS13183789 . 2021, Vol. 13, Page 3789 .
+[17] F. Driouech, H. Stafi, A. Khouakhi, S. Moutia, W. Badi, K. ElRhaz, A. Chehbouni, 
+Recent observed country-wide climate trends in Morocco, Int. J. Climatol. 41 (S1) 
+(2021) E855 – E874, https://doi.org/10.1002/JOC.6734 .
+[18] A. Oubaha, V. Ongoma, B.A. Hssaine, L. Bouchaou, A. Chehbouni, Evaluation of 
+the performance of meteorological drought indices in Morocco: a case study of 
+different climatic zones, Int. J. Climatol. (2024), https://doi.org/10.1002/ 
+JOC.8565 .
+[19] V. Ongoma, F. Driouech, Y. Brouziyne, T. Chfadi, T. Epule Epule, M. Tanarhte, 
+A. Chehbouni, Morocco ’ s climate change impacts, adaptation and mitigation – a 
+stocktake, Reg. Environ. Chang. 24 (1) (2024) 1 – 17, https://doi.org/10.1007/ 
+S10113-023-02176-2/METRICS .
+[20] Y. Ablila, A. Amazirh, S. Khabba, E.H. Bouras, M. Hakim Kharrou, S. Er-Raki, 
+A. Chehbouni, Analyzing Tree Degradation in the Haouz Plain through Remote 
+Sensing: Assessing the Impact of Drought and Spatial Extent, 24, EGU, 2024, 
+https://doi.org/10.5194/EGUSPHERE-EGU24-18201 .
+[21] Y. Ait Brahim, M. Seif-Ennasr, M. Malki, B. N ’ da, R. Choukrallah, Z.E.A. El 
+Morjani, A. Sifeddine, H. Abahous, L. Bouchaou, Assessment of climate and land 
+use changes: impacts on groundwater resources in the Souss-Massa river basin, in: 
+Handbook of Environmental Chemistry, 53, Springer, 2017, pp. 121 – 142, https:// 
+doi.org/10.1007/698_2016_71/FIGURES/14 .
+[22] Y. Ouassanouan, Y. Fakir, V. Simonneaux, M.H. Kharrou, H. Bouimouass, I. Najar, 
+M. Benrhanem, F. Sguir, A. Chehbouni, Multi-decadal analysis of water resources 
+and agricultural change in a Mediterranean semiarid irrigated piedmont under 
+water scarcity and human interaction, Sci. Total Environ. 834 (2022) 155328, 
+https://doi.org/10.1016/J.SCITOTENV.2022.155328 .
+[23] N. Rhoujjati, Y. Ait Brahim, L. Hanich, A. Rhoujjati, A. Rafik, H. Ouatiki, 
+A. Chehbouni, L. Bouchaou, Snowpack and groundwater recharge in the Atlas 
+mountains: new evidence and key drivers, J. Hydrol. Reg. Stud. 49 (2023) 
+101520, https://doi.org/10.1016/J.EJRH.2023.101520 .
+[24] V.M. Nik, A. Moazami, Using collective intelligence to enhance demand flexibility 
+and climate resilience in urban areas, Appl. Energy 281 (2021) 116106, https:// 
+doi.org/10.1016/J.APENERGY.2020.116106 .
+[25] Grieves, M.W. (2002, October 2). Completing the cycle: using PLM information in 
+the sales and service functions. https://scholar.google.com/scholar? & q = Grieves 
+%2C%20M%20%282002a%2C%20October%202%29.%20Completing%20the% 
+20cycle%3A%20Using%20PLM%20information%20in%20the%20sales%20and 
+%20service%20functions.%20Bringing%20product%20from%20design%20to% 
+20delivery%20ahead%20of%20time%20and%20under%20budget%3A%20Best 
+%20Practices%20Across%20Manufacturing%20Industries .
+[26] M.W. Grieves, Digital twins: past, present, and future, Digit. Twin 1 (2023) 
+97 – 121, https://doi.org/10.1007/978-3-031-21343-4_4/FIGURES/8 .
+[27] M. Antoun, I.H. Elhajj, M. Sayour, P.K. Papadopoulos, D. Zarpalas, A. Rizk, A. 
+T. Islam, I. Huerta, L. Toledo, G. Arvanitis, K. Moustakas, A. Jevti ´c, I. Agustí, 
+F. Vona, J.N. Voigt-Antons, M. Warsinke, W. Bailer, G. Thallinger, B. Howkins, 
+I. Poder, R. Ruess, D. Asmar, Interactive digital twins enabling responsible 
+extended reality applications, Sci. Rep. 15 (1) (2025) 34539, https://doi.org/ 
+10.1038/S41598-025-17855-9;SUBJMETA .
+[28] S. Ghaffarian, Rethinking digital twin: introducing digital risk twin for disaster 
+risk management, npj Nat. Hazards 2 (1) (2025) 1 – 5, https://doi.org/10.1038/ 
+S44304-025-00135-X , 2025 2:1.
+[29] O. San, The digital twin revolution, Nat. Comput. Sci. 1 (5) (2021) 307 – 308, 
+https://doi.org/10.1038/S43588-021-00077-0;SUBJMETA .
+[30] B.H. Tudor, R. Shargo, G.M. Gray, J.L. Fierstein, F.H. Kuo, R. Burton, J. 
+T. Johnson, B.B. Scully, A. Asante-Korang, M.A. Rehman, L.M. Ahumada, 
+A scoping review of human digital twins in healthcare applications and usage 
+patterns, NPJ Digit. Med. 8 (1) (2025) 1 – 16, https://doi.org/10.1038/S41746- 
+025-01910-W;SUBJMETA .
+[31] S. Kim, S. Heo, An agricultural digital twin for mandarins demonstrates the 
+potential for individualized agriculture, Nat. Commun. 15 (1) (2024) 1 – 15, 
+https://doi.org/10.1038/s41467-024-45725-x . 2024 15:1 .
+[32] T. Li, X. Li, Y. Rui, J. Ling, S. Zhao, H. Zhu, Digital twin for intelligent tunnel 
+construction, Autom. Constr. 158 (2024) 105210, https://doi.org/10.1016/J. 
+AUTCON.2023.105210 .
+[33] W. Purcell, T. Neubauer, Digital twins in agriculture: a state-of-the-art review, 
+Smart Agric. Technol. 3 (2023) 100094, https://doi.org/10.1016/J. 
+ATECH.2022.100094 .
+[34] C. Su, X. Tang, Q. Jiang, Y. Han, T. Wang, D. Jiang, Digital twin system for 
+manufacturing processes based on a multi-layer knowledge graph model, Sci. 
+Rep. 15 (1) (2025) 1 – 14, https://doi.org/10.1038/S41598-024-85053- . 
+SUBJMETA = 166,639,987,988;KWRD = ELECTRICAL + AND + ELECTRONIC +
+ENGINEERING,MECHANICAL + ENGINEERING.
+[35] R.F. El-Agamy, H.A. Sayed, A.M. AL Akhatatneh, M. Aljohani, M. Elhosseini, 
+Comprehensive analysis of digital twins in smart cities: a 4200-paper bibliometric 
+study, Artif. Intell. Rev. 57 (6) (2024) 1 – 54, https://doi.org/10.1007/S10462- 
+024-10781-8 . 2024 57:6 .
+[36] M. Alam, J.C. Brigham, Z. Yang, C. Tang, T. Zhang, Z. Zhang, D.T. Doan, Digital 
+twins in construction: architecture, applications, trends and challenges, Buildings 
+14 (9) (2024) 2616, https://doi.org/10.3390/BUILDINGS14092616 . 2024, Vol. 
+14, Page 2616 .
+[37] M.L. Minsky, Theory of Neural-Analog Reinforcement Systems and Its Application 
+to the Brain-Model Problem, Faculty of Princeton University, 1954 .
+[38] R.S. Sutton, Temporal Credit Assignment in Reinforcement Learning, University 
+of Massachusetts, 1984. https://www.proquest.com/openview/16b17e 
+fcf37774c8c0a5e29706dc8098/1?pq-origsite = gscholar & cbl = 18750 & diss = y .
+[39] R.S. Sutton, A.G. Barto, Reinforcement Learning: an Introduction, IEEE Trans. 
+Neural Netw. 9 (5) (2005) 1054, https://doi.org/10.1109/TNN.1998.712192 . 
+– 1054.
+[40] C.J.C.H. Watkins, P. Dayan, Q-learning, Mach. Learn. 8 (3) (1992) 279 – 292, 
+https://doi.org/10.1007/BF00992698 . 1992 8:3 .
+[41] R. Bellman, On the theory of dynamic programming, Proc. Natl. Acad. Sci. 38 (8) 
+(1952) 716 – 719, https://doi.org/10.1073/PNAS.38.8.716 .
+[42] S.E. Li, Deep reinforcement learning. Reinforcement Learning for Sequential 
+Decision and Optimal Control, Springer, 2023, pp. 365 – 402, https://doi.org/ 
+10.1007/978-981-19-7784-8_10 .
+[43] Y. Yan, J. Li, C. Zaggia, The analysis of deep reinforcement learning for dynamic 
+graphical games under artificial intelligence, Sci. Rep. 15 (1) (2025) 1 – 16, 
+https://doi.org/10.1038/S41598-025-05192-W . KWRD.
+[44] R. Bellman, A Markovian decision process, Indiana Univ. Math. J. 6 (4) (1957) 
+679 – 684 .
+[45] Y. He, F.R. Yu, N. Zhao, H. Yin, A. Boukerche, Deep reinforcement learning 
+(DRL)-based resource management in software-defined and virtualized vehicular 
+ad hoc networks, in: Proceedings of the 6th ACM Symposium on Development 
+and Analysis of Intelligent Vehicular Networks and Applications, Co-Located with 
+MSWiM 2017, DIVANet 2017, 2017, pp. 47 – 54, https://doi.org/10.1145/ 
+3132340.3132355 . TOPIC:TOPIC:CONFERENCE-COLLECTIONS > MSWIM;PAGE: 
+STRING:ARTICLE/CHAPTER.
+[46] G. Zhou, W. Tian, R. Buyya, R. Xue, L. Song, Deep reinforcement learning-based 
+methods for resource scheduling in cloud computing: a review and future 
+directions, Artif. Intell. Rev. 57 (5) (2024) 1 – 42, https://doi.org/10.1007/ 
+S10462-024-10756-9 . 2024 57:5 .
+[47] S.M.M.R. Swapno, S.N. Nobel, P. Meena, V.P. Meena, A.T. Azar, Z. Haider, 
+M. Tounsi, A reinforcement learning approach for reducing traffic congestion 
+using deep Q learning, Sci. Rep. 14 (1) (2024) 1 – 20, https://doi.org/10.1038/ 
+S41598-024-75638-0 . SUBJMETA = 117,258,639,705;KWRD = COMPUTER +
+SCIENCE,INFORMATION + TECHNOLOGY.
+[48] E.A.O. Diallo, A. Sugiyama, T. Sugawara, Coordinated behavior of cooperative 
+agents using deep reinforcement learning, Neurocomputing (2020), https://doi. 
+org/10.1016/j.neucom.2018.08.094 .
+[49] N.C. Luong, D.T. Hoang, S. Gong, D. Niyato, P. Wang, Y.C. Liang, D.I. Kim, 
+Applications of deep reinforcement learning in communications and networking: 
+a survey, in: IEEE Communications Surveys and Tutorials, 21, Institute of 
+Electrical and Electronics Engineers Inc, 2019, pp. 3133 – 3174, https://doi.org/ 
+10.1109/COMST.2019.2916583 .
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+16 
+[50] V. Mnih, K. Kavukcuoglu, D. Silver, A.A. Rusu, J. Veness, M.G. Bellemare, 
+A. Graves, M. Riedmiller, A.K. Fidjeland, G. Ostrovski, S. Petersen, C. Beattie, 
+A. Sadik, I. Antonoglou, H. King, D. Kumaran, D. Wierstra, S. Legg, D. Hassabis, 
+Human-level control through deep reinforcement learning, Nature 518 (7540) 
+(2015) 529 – 533, https://doi.org/10.1038/nature14236 .
+[51] S. Omidshafiei, J. Pazis, C. Amato, J.P. How, J. Vian, Deep decentralized multi- 
+task multi-agent reinforcement learning under partial observability, in: 
+Proceedings of the 34th International Conference on Machine Learning, ICML 
+2017, 2017 .
+[52] E.H. Sumiea, S.J. Abdulkadir, H.S. Alhussian, S.M. Al-Selwi, A. Alqushaibi, M. 
+G. Ragab, S.M. Fati, Deep deterministic policy gradient algorithm: a systematic 
+review, Heliyon 10 (9) (2024) e30697, https://doi.org/10.1016/J. 
+HELIYON.2024.E30697 .
+[53] L. Sun, Y. Yang, J. Hu, D. Porter, T. Marek, C. Hillyer, Reinforcement learning 
+control for water-efficient agricultural irrigation, in: Proceedings of the 15th IEEE 
+International Symposium on Parallel and Distributed Processing with 
+Applications and 16th IEEE International Conference on Ubiquitous Computing 
+and Communications, ISPA/IUCC 2017, 2018, https://doi.org/10.1109/ISPA/ 
+IUCC.2017.00203 .
+[54] A. Tampuu, T. Matiisen, D. Kodelja, I. Kuzovkin, K. Korjus, J. Aru, J. Aru, 
+R. Vicente, Multiagent cooperation and competition with deep reinforcement 
+learning, PLoS ONE (2017), https://doi.org/10.1371/journal.pone.0172395 .
+[55] K. Alibabaei, P.D. Gaspar, E. Assunç ˜ao, S. Alirezazadeh, T.M. Lima, Irrigation 
+optimization with a deep reinforcement learning model: case study on a site in 
+Portugal, Agric. Water Manag. 263 (2022) 107480, https://doi.org/10.1016/J. 
+AGWAT.2022.107480 .
+[56] X. Ding, W. Du, Optimizing Irrigation Efficiency using Deep Reinforcement 
+Learning in the Field, ACM Trans. Sens. Netw. 20 (4) (2024) 99, https://doi.org/ 
+10.1145/3662182/ASSET/3D63FF6A-BCB6-4DB5-B34F-35B7DFC084AA/ 
+ASSETS/GRAPHIC/TOSN-2023-0261-F19.JPG .
+[57] T.D. Kelly, T. Foster, D.M. Schultz, Assessing the value of deep reinforcement 
+learning for irrigation scheduling, Smart Agric. Technol. 7 (2024) 100403, 
+https://doi.org/10.1016/J.ATECH.2024.100403 .
+[58] Y. Phankamolsil, A. Rittima, Sawangphol, Wudhichart, J. Kraisangka, Allan, 
+S. Tabucanon, Y. Talaluxmana, V. Vudhivanich, W. Sawangphol, A.S. Tabucanon, 
+Deep reinforcement learning for multiple reservoir operation planning in the 
+Chao Phraya River Basin, Model. Earth Syst. Environ. 11 (2) (2025) 1 – 17, https:// 
+doi.org/10.1007/S40808-024-02265-Z . 2025 11:2 .
+[59] L. Umutoni, V. Samadi, Application of machine learning approaches in supporting 
+irrigation decision making: a review, Agric. Water Manag. 294 (2024) 108710, 
+https://doi.org/10.1016/J.AGWAT.2024.108710 .
+[60] S. Belaqziz, S. Mangiarotti, M. Le Page, S. Khabba, S. Er-Raki, T. Agouti, 
+L. Drapeau, M.H. Kharrou, M. El Adnani, L. Jarlan, Irrigation scheduling of a 
+classical gravity network based on the covariance matrix adaptation - 
+evolutionary strategy algorithm, Comput. Electron. Agric. 102 (2014) 64 – 72, 
+https://doi.org/10.1016/j.compag.2014.01.006 .
+[61] S. Belaqziz, S. Khabba, S. Er-Raki, L. Jarlan, M. Le Page, M.H. Kharrou, M. 
+El Adnani, A. Chehbouni, A new irrigation priority index based on remote sensing 
+data for assessing the networks irrigation scheduling, Agric. Water Manag. 119 
+(2013) 1 – 9, https://doi.org/10.1016/j.agwat.2012.12.011 .
+[62] EL FARTASSI, I., Milne, A.E., Metcalfe, H., EL ALAMI, R., Diarra, A., Alonso- 
+Chavez, V., Zawadzka, J., Waine, T.W., & Corstanje, R. (2024). An agent-based 
+model of farmer decision making: application to shared water resources in arid 
+and semi-arid regions. 10.2139/SSRN.4900438 .
+[63] C. el Hachimi, S. Belaqziz, S. Khabba, A. Daccache, B. Ait Hssaine, H. Karjoun, 
+Y. Ouassanouan, B. Sebbar, M.H. Kharrou, S. Er-Raki, A. Chehbouni, Physics- 
+informed neural networks for enhanced reference evapotranspiration estimation 
+in Morocco: Balancing semi-physical models and deep learning, Chemosphere 
+374 (2025) 144238, https://doi.org/10.1016/J.CHEMOSPHERE.2025.144238 .
+[64] A. Barrios, G. Trincado, R. Garreaud, Alternative approaches for estimating 
+missing climate data: application to monthly precipitation records in south- 
+central Chile, For. Ecosyst. 5 (1) (2018) 1 – 10, https://doi.org/10.1186/S40663- 
+018-0147-X/FIGURES/4 .
+[65] P.B. Cerlini, L. Silvestri, M. Saraceni, Quality control and gap-filling methods 
+applied to hourly temperature observations over central Italy, Meteorol. Appl. 27 
+(3) (2020) e1913, https://doi.org/10.1002/MET.1913 .
+[66] C.M. França, R.S. Couto, P.B. Velloso, Missing data imputation in internet of 
+things gateways, Information 12 (10) (2021) 425, https://doi.org/10.3390/ 
+INFO12100425 , 2021, Vol. 12, Page 425.
+[67] C. El Hachimi, S. Belaqziz, S. Khabba, Y. Ousanouan, B.E. Sebbar, M.H. Kharrou, 
+A. Chehbouni, ClimateFiller: a Python framework for climate time series gap- 
+filling and diagnosis based on artificial intelligence and multi-source reanalysis 
+data, Softw. Impacts 18 (2023) 100575, https://doi.org/10.1016/j. 
+simpa.2023.100575 .
+[68] T. Foster, N. Brozoví, A.P. Butler, C.M.U. Neale, D. Raes, P. Steduto, E. Fereres, T. 
+C. Hsiao, AquaCrop-OS: an open source version of FAO ’ s crop water productivity 
+model, Agric. Water Manag. 181 (2017) 18 – 22, https://doi.org/10.1016/j. 
+agwat.2016.11.015 .
+[69] T.E. Epule, A. Chehbouni, D. Dhiba, D. Etongo, S. Achli, W. Salih, S. Er-Raki, 
+Identifying gaps in actual and simulated/potential yield and growing season 
+precipitation in Morocco, Environ. Sci. Pollut. Res. 29 (56) (2022) 84844 – 84860, 
+https://doi.org/10.1007/S11356-022-21671-3/FIGURES/12 .
+[70] S. De Roos, G.J.M. De Lannoy, D. Raes, Performance analysis of regional 
+AquaCrop (v6.1) biomass and surface soil moisture simulations using satellite and 
+in situ observations, Geosci. Model Dev. 14 (12) (2021) 7309 – 7328, https://doi. 
+org/10.5194/GMD-14-7309-2021 .
+[71] M.T. Mubvuma, J.B.O. Ogola, T. Mhizha, AquaCrop model calibration and 
+validation for chickpea (Cicer arietinum) in Southern Africa, Cogent Food Agric. 
+7 (1) (2021), https://doi.org/10.1080/23311932.2021.1898135 .
+[72] E. Panek-Chwastyk, C.N. Ozbilge, K. D ą browska-Zieli ´nska, R. Gurdak, Advancing 
+crop yield predictions: AQUACROP model application in Poland ’ s JECAM fields, 
+Agronomy 14 (4) (2024) 854, https://doi.org/10.3390/AGRONOMY14040854 . 
+2024, Vol. 14, Page 854 .
+[73] B.T. Yersaw, E.T. Ebstu, D.A. Areru, L.A. Asres, Performance evaluation of 
+aquacrop model of tomato under stage wise deficit drip irrigation at Southern 
+Ethiopia, Adv. Agric. 2024 (1) (2024) 7201523, https://doi.org/10.1155/2024/ 
+7201523 .
+[74] P. Steduto, D. Raes, T.C. Hsiao, E. Fereres, L. Heng, G. Izzi, J. Hoogeveen, 
+AquaCrop: a new model for crop prediction under water deficit conditions, in: 
+A. L ´opez-Francos (Ed.), Drought Management: Scientific and Technological 
+Innovations, Drought Management: Scientific and Technological Innovations, 80, 
+CIHEAM, Zaragoza, 2008, pp. 285 – 292. http://om.ciheam.org/om/pdf/a80/008 
+00453.pdf .
+[75] J. Toumi, S. Er-Raki, J. Ezzahar, S. Khabba, L. Jarlan, A. Chehbouni, Performance 
+assessment of AquaCrop model for estimating evapotranspiration, soil water 
+content and grain yield of winter wheat in Tensift Al Haouz (Morocco): 
+application to irrigation management, Agric. Water Manag. 163 (2016) 219 – 235, 
+https://doi.org/10.1016/J.AGWAT.2015.09.007 .
+[76] R. Hadria, S. Khabba, A. Lahrouni, B. Duchemin, G. Chehbouni, J. Carriou, 
+L. Ouzine, Calibration and validation of the STICS crop model for managing 
+wheat irrigation in the semi-arid Marrakech/Al Haouz Plain, Arab. J. Sci. Eng. 32 
+(2007) 87 – 101. https://ird.hal.science/ird-00389408 .
+[77] S. Khabba, S. Er-Raki, J. Toumi, J. Ezzahar, B.A. Hssaine, M. Le Page, 
+A. Chehbouni, A simple light-use-efficiency model to estimate wheat yield in the 
+semi-arid areas, Agronomy 10 (10) (2020) 1524, https://doi.org/10.3390/ 
+AGRONOMY10101524 . 2020, Vol. 10, Page 1524 .
+[78] E. Weyer, Control of irrigation channels, IEEE Trans. Control Syst. Technol. 16 (4) 
+(2008) 664 – 675, https://doi.org/10.1109/TCST.2007.912122 .
+[79] M.Z. Khan, A.R. Ghumman, Hydrodynamic modelling for water-saving strategies 
+in irrigation canals, Irrig. Drain. 57 (4) (2008) 400 – 410, https://doi.org/ 
+10.1002/IRD.375 . PAGE:STRING:ARTICLE/CHAPTER.
+[80] P. Kumar, A. Mishra, N.S. Raghuwanshi, R. Singh, Application of unsteady flow 
+hydraulic-model to a large and complex irrigation system, Agric. Water Manag. 
+54 (1) (2002) 49 – 66, https://doi.org/10.1016/S0378-3774(01)00141-X .
+[81] G. Conde, N. Quijano, C. Ocampo-Martinez, Modeling and control in open- 
+channel irrigation systems: a review, Annu. Rev. Control 51 (2021) 153 – 171, 
+https://doi.org/10.1016/J.ARCONTROL.2021.01.003 .
+[82] N.N. Zainal, S.H.A. Talib, Review paper on applications of the HEC-RAS model for 
+flooding, agriculture, and water quality simulation, Water Pract. Technol. 19 (7) 
+(2024) 2883 – 2900, https://doi.org/10.2166/WPT.2024.173/1457938/ 
+WPT0192883.PDF .
+[83] S.H. Lim, H. Xu, S. Mannor, Reinforcement learning in robust Markov decision 
+processes, in: Proceedings of the Advances in Neural Information Processing 
+Systems, 2013, p. 26 .
+[84] D.T. Gillespie, Continuous Markov processes, Markov Process. (1992) 111 – 219, 
+https://doi.org/10.1016/B978-0-08-091837-2.50008-9 .
+[85] T.P. Lillicrap, J.J. Hunt, A. Pritzel, N. Heess, T. Erez, Y. Tassa, D. Silver, 
+D. Wierstra, Continuous control with deep reinforcement learning, in: 
+Proceedings of the 4th International Conference on Learning Representations, 
+ICLR 2016 - Conference Track Proceedings, 2015. https://arxiv.org/pdf/1 
+509.02971 .
+[86] S. Katoch, S.S. Chauhan, V. Kumar, A review on genetic algorithm: past, present, 
+and future, Multimed. Tools Appl. 80 (5) (2021) 8091 – 8126, https://doi.org/ 
+10.1007/S11042-020-10139-6/FIGURES/8 .
+[87] A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan, T. Killeen, Z. Lin, 
+N. Gimelshein, L. Antiga, A. Desmaison, A. K ¨opf, E. Yang, Z. DeVito, M. Raison, A. 
+Tejani, S. Chilamkurthy, B. Steiner, L. Fang, J. Bai, S. Chintala. (2019). PyTorch: 
+an imperative style, high-performance deep learning library. doi:10.5555/345 
+4287.3455008 .
+[88] A.F. Gad, PyGAD: an intuitive genetic algorithm Python library, Multimed. Tools 
+Appl. 83 (20) (2024) 58029 – 58042, https://doi.org/10.1007/S11042-023- 
+17167-Y/FIGURES/3 .
+[89] Brockman, G., Cheung, V., Pettersson, L., Schneider, J., Schulman, J., Tang, J., & 
+Zaremba, W. (2016). OpenAI gym. https://arxiv.org/abs/1606.01540v1 .
+[90] A. Raffin, A. Hill, A. Gleave, A. Kanervisto, M. Ernestus, N. Dormann, Stable- 
+baselines3: reliable reinforcement learning implementations, J. Mach. Learn. Res. 
+22 (268) (2021) 1 – 8. http://jmlr.org/papers/v22/20-1364.html .
+[91] C. El Hachimi, S. Belaqziz, S. Khabba, A. Chehbouni, Data science toolkit: an all- 
+in-one python library to help researchers and practitioners in implementing data 
+science-related algorithms with less effort, Softw. Impacts 12 (2022) 100240, 
+https://doi.org/10.1016/J.SIMPA.2022.100240 .
+[92] F. Pedregosa, V. Michel, O. Grisel, M. Blondel, P. Prettenhofer, R. Weiss, 
+J. Vanderplas, D. Cournapeau, F. Pedregosa, G. Varoquaux, A. Gramfort, 
+B. Thirion, O. Grisel, V. Dubourg, A. Passos, M. Brucher, M. Perrot, 
+D. 
+´
+Edouardand, D. 
+´
+Edouard, Scikit-learn: machine learning in Python, J. Mach. 
+Learn. Res. 12 (85) (2011) 2825 – 2830. http://jmlr.org/papers/v12/pedregosa11 
+a.html .
+[93] Y. Matsuo, Y. LeCun, M. Sahani, D. Precup, D. Silver, M. Sugiyama, E. Uchibe, 
+J. Morimoto, Deep learning, reinforcement learning, and world models, Neural 
+Netw. 152 (2022) 267 – 275, https://doi.org/10.1016/J.NEUNET.2022.03.037 .
+[94] G. Dulac-Arnold, N. Levine, D.J. Mankowitz, J. Li, C. Paduraru, S. Gowal, 
+T. Hester, Challenges of real-world reinforcement learning: definitions, 
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+17 
+benchmarks and analysis, Mach. Learn. 110 (9) (2021) 2419 – 2468, https://doi. 
+org/10.1007/S10994-021-05961-4/FIGURES/11 .
+[95] P.P. Santos, D.S. Carvalho, A. Sardinha, F.S. Melo, The impact of data distribution 
+on Q-learning with function approximation, Mach. Learn. 113 (9) (2024) 
+6141 – 6163, https://doi.org/10.1007/S10994-024-06564-5/TABLES/1 .
+[96] Z. Shi, N. Carlini, A. Balashankar, L. Schmidt, C.J. Hsieh, A. Beutel, Y. Qin, 
+Effective robustness against natural distribution shifts for models with different 
+training data, in: Proceedings of the Advances in Neural Information Processing 
+Systems 36, 2023. https://arxiv.org/abs/2302.01381v2 .
+[97] B.E. Sebbar, S. Khabba, O. Merlin, V. Simonneaux, C. El Hachimi, M.H. Kharrou, 
+A. Chehbouni, Machine-learning-based downscaling of hourly ERA5-land air 
+temperature over mountainous regions, Atmosphere 14 (4) (2023) 610, https:// 
+doi.org/10.3390/ATMOS14040610 . 2023, Vol. 14, Page 610 .
+[98] V. Bessenbacher, D.L. Schumacher, M. Hirschi, S.I. Seneviratne, L. Gudmundsson, 
+Gap-filled multivariate observations of global land – climate interactions, 
+J. Geophys. Res. Atmos. 128 (24) (2023) e2023JD039099, https://doi.org/ 
+10.1029/2023JD039099 .
+[99] D. Camuffo, F. Becherini, A. della Valle, V. Zanini, A comparison between 
+different methods to fill gaps in early precipitation series, Environ. Earth Sci. 81 
+(13) (2022) 1 – 14, https://doi.org/10.1007/S12665-022-10467-W/FIGURES/6 .
+[100] Richard, A., Fine, L., Rozenstein, O., Tanny, J., Geist, M., & Pradalier, C. (2020). 
+Filling gaps in micro-meteorological data. https://hal.science/hal-03091151 .
+[101] D. Kochkov, J. Yuval, I. Langmore, P. Norgaard, J. Smith, G. Mooers, M. Kl ¨ower, 
+J. Lottes, S. Rasp, P. Düben, S. Hatfield, P. Battaglia, A. Sanchez-Gonzalez, 
+M. Willson, M.P. Brenner, S. Hoyer, Neural general circulation models for weather 
+and climate, Nature 632 (8027) (2024) 1060 – 1066, https://doi.org/10.1038/ 
+s41586-024-07744-y . 2024 632:8027 .
+[102] M.J. Molina, T.A. O ’ Brien, G. Anderson, M. Ashfaq, K.E. Bennett, W.D. Collins, 
+K. Dagon, J.M. Restrepo, P.A. Ullrich, A review of recent and emerging machine 
+learning applications for climate variability and weather phenomena, Artif. Intell. 
+Earth Syst. 2 (4) (2023), https://doi.org/10.1175/AIES-D-22-0086.1 .
+[103] T. Nguyen, J. Brandstetter, A. Kapoor, J.K. Gupta, A. Grover, ClimaX: a 
+foundation model for weather and climate, in: Proceedings of the Machine 
+Learning Research 202, 2023, pp. 25904 – 25938. https://arxiv.org/abs/2301.10 
+343v5 .
+[104] Y. Liu, H. He, T. Han, X. Zhang, M. Liu, J. Tian, Y. Zhang, J. Wang, X. Gao, 
+T. Zhong, Y. Pan, S. Xu, Z. Wu, Z. Liu, X. Zhang, S. Zhang, X. Hu, T. Zhang, 
+N. Qiang, B. Ge, Understanding LLMs: A comprehensive overview from training to 
+inference, Neurocomputing 620 (2025) 129190, https://doi.org/10.1016/J. 
+NEUCOM.2024.129190 .
+[105] T. Dinku, Challenges with availability and quality of climate data in Africa. 
+Extreme Hydrology and Climate Variability: Monitoring, Modelling, Adaptation 
+and Mitigation, 2019, pp. 71 – 80. https://doi.org/10.1016/B978-0-12-815998- 
+9.00007-5 .
+[106] Ouassanouan Y., Simonneaux V., Kharro M.H., Fakir Y., Baba M.W., Hssaine B.A., 
+Hachimi C. el, Sourp L., & Chehbouni A. (2025). Downscaled ERA5 Land 
+addresses agrometeorological data scarcity in North African basins. Sci. Rep. 2025 
+:1, 15 (1), 38533. doi:10.1038/s41598-025-20552-2 .
+[107] J. Mu ˜noz-Sabater, E. Dutra, A. Agustí-Panareda, C. Albergel, G. Arduini, 
+G. Balsamo, S. Boussetta, M. Choulga, S. Harrigan, H. Hersbach, B. Martens, D. 
+G. Miralles, M. Piles, N.J. Rodríguez-Fern ´andez, E. Zsoter, C. Buontempo, J. 
+N. Th ´epaut, ERA5-Land: A state-of-the-art global reanalysis dataset for land 
+applications, Earth Syst. Sci. Data 13 (9) (2021) 4349 – 4383, https://doi.org/ 
+10.5194/ESSD-13-4349-2021 .
+[108] M.G. Bosilovich, F.R. Robertson, L. Takacs, A. Molod, D. Mocko, Atmospheric 
+water balance and variability in the MERRA-2 reanalysis, J. Clim. 30 (4) (2017) 
+1177 – 1196, https://doi.org/10.1175/JCLI-D-16-0338.1 .
+[109] S. Kobayashi, Y. Ota, Y. Harada, A. Ebita, M. Moriya, H. Onoda, K. Onogi, 
+H. Kamahori, C. Kobayashi, H. Endo, K. Miyaoka, T. Kiyotoshi, The JRA-55 
+reanalysis: general specifications and basic characteristics, J. Meteor. Soc. Japan. 
+Ser. II 93 (1) (2015) 5 – 48, https://doi.org/10.2151/JMSJ.2015-001 .
+[110] M.M. Rienecker, M.J. Suarez, R. Gelaro, R. Todling, J. Bacmeister, E. Liu, M. 
+G. Bosilovich, S.D. Schubert, L. Takacs, G.K. Kim, S. Bloom, J. Chen, D. Collins, 
+A. Conaty, A. da Silva, W. Gu, J. Joiner, R.D. Koster, R. Lucchesi, J. Woollen, 
+MERRA: NASA ’ s modern-era retrospective analysis for research and applications, 
+J. Clim. 24 (14) (2011) 3624 – 3648, https://doi.org/10.1175/JCLI-D-11-00015.1 .
+[111] C. Bodnar, W.P. Bruinsma, A. Lucic, M. Stanley, A. Allen, J. Brandstetter, 
+P. Garvan, M. Riechert, J.A. Weyn, H. Dong, J.K. Gupta, K. Thambiratnam, A. 
+T. Archibald, C.C. Wu, E. Heider, M. Welling, R.E. Turner, P. Perdikaris, 
+A foundation model for the earth system, Nature 2025 (2025) 1 – 8, https://doi. 
+org/10.1038/s41586-025-09005-y .
+[112] Z. Zhou, X. Ning, K. Hong, T. Fu, J. Xu, S. Li, Y. Lou, L. Wang, Z. Yuan, X. Li, 
+S. Yan, G. Dai, X.-P. Zhang, Y. Fellow, Y. Dong, Y. Wang, A survey on efficient 
+inference for large language models . https://arxiv.org/pdf/2404.14294 .
+[113] Gu, Y., Dong, L., Wei, F., & Huang, M. (2023). MiniLLM: Knowledge distillation of 
+large language models. 12th international conference on learning representations, 
+ICLR 2024 . https://arxiv.org/pdf/2306.08543 .
+[114] X. Xu, M. Li, C. Tao, T. Shen, R. Cheng, J. Li, C. Xu, D. Tao, T. Zhou, A survey on 
+knowledge distillation of large language models . https://arxiv.org/pdf/2402.13116 .
+[115] A. Abouelenin, A. Ashfaq, A. Atkinson, H. Awadalla, N. Bach, J. Bao, A. Benhaim, 
+M. Cai, V. Chaudhary, C. Chen, D. Chen, D. Chen, J. Chen, W. Chen, Y.-C. Chen, 
+Y. Chen, Q. Dai, X. Dai, R. Fan, X. Zhou, Phi-4-mini technical report: compact yet 
+powerful multimodal language models via mixture-of-LoRAs . https://arxiv.org/pdf/2 
+503.01743 .
+[116] Marafioti, A., Zohar, O., Farr ´e, M., Noyan, M., Bakouch, E., Cuenca, P., Zakka, C., 
+Allal, L. ben, Lozhkov, A., Tazi, N., Srivastav, V., Lochner, J., Larcher, H., Morlon, 
+M., Tunstall, L., von Werra, L., & Wolf, T. (2025). SmolVLM: Redefining small and 
+efficient multimodal models . https://arxiv.org/pdf/2504.05299 .
+[117] E. Bouras, L. Jarlan, S. Khabba, S. Er-Raki, A. Dezetter, F. Sghir, Y. Tramblay, 
+Assessing the impact of global climate changes on irrigated wheat yields and 
+water requirements in a semi-arid environment of Morocco, Sci. Rep. 9 (1) (2019) 
+1 – 14, https://doi.org/10.1038/s41598-019-55251-2 . 2019 9:1 .
+[118] S. Eddamiri, E.H. Bouras, A. Amazirh, O. Hakam, B.O. Ayugi, V. Ongoma, 
+Modeling the impact of climate change on wheat yield in Morocco based on 
+stacked ensemble learning, Model. Earth Syst. Environ. 10 (5) (2024) 6413 – 6433, 
+https://doi.org/10.1007/S40808-024-02136-7/FIGURES/12 .
+[119] S. Er-Raki, A. Chehbouni, N. Guemouria, B. Duchemin, J. Ezzahar, R. Hadria, 
+Combining FAO-56 model and ground-based remote sensing to estimate water 
+consumptions of wheat crops in a semi-arid region, Agric. Water Manag. 87 (1) 
+(2007) 41 – 54, https://doi.org/10.1016/J.AGWAT.2006.02.004 .
+[120] L. Olivera-Guerra, O. Merlin, S. Er-Raki, Irrigation retrieval from Landsat optical/ 
+thermal data integrated into a crop water balance model: a case study over winter 
+wheat fields in a semi-arid region, Remote Sens. Environ. 239 (2020) 111627, 
+https://doi.org/10.1016/J.RSE.2019.111627 .
+[121] L. Olivera-Guerra, O. Merlin, S. Er-Raki, S. Khabba, M.J. Escorihuela, Estimating 
+the water budget components of irrigated crops: combining the FAO-56 dual crop 
+coefficient with surface temperature and vegetation index data, Agric. Water 
+Manag. 208 (2018) 120 – 131, https://doi.org/10.1016/J.AGWAT.2018.06.014 .
+[122] Z. Rafi, O. Merlin, V. Le Dantec, S. Khabba, P. Mordelet, S. Er-Raki, A. Amazirh, 
+L. Olivera-Guerra, B. Ait Hssaine, V. Simonneaux, J. Ezzahar, F. Ferrer, 
+Partitioning evapotranspiration of a drip-irrigated wheat crop: inter-comparing 
+eddy covariance-, sap flow-, lysimeter- and FAO-based methods, Agric. For. 
+Meteorol. 265 (2019) 310 – 326, https://doi.org/10.1016/J. 
+AGRFORMET.2018.11.031 .
+[123] Y. Aydın, Quantification of water requirement of some major crops under semi- 
+arid climate in Turkey, PeerJ. 10 (2022) e13696, https://doi.org/10.7717/ 
+PEERJ.13696/SUPP-9 .
+[124] S. Artru, B. Dumont, F. Ruget, M. Launay, D. Ripoche, L. Lassois, S. Garr ´e, How 
+does STICS crop model simulate crop growth and productivity under shade 
+conditions? Field Crops Res. 215 (2018) 83 – 93, https://doi.org/10.1016/J. 
+FCR.2017.10.005 .
+[125] J.W. Jones, G. Hoogenboom, C.H. Porter, K.J. Boote, W.D. Batchelor, L.A. Hunt, 
+P.W. Wilkens, U. Singh, A.J. Gijsman, J.T. Ritchie, The DSSAT cropping system 
+model, Eur. J. Agron. 18 (3 – 4) (2003) 235 – 265, https://doi.org/10.1016/S1161- 
+0301(02)00107-7 .
+[126] M. Shahhosseini, G. Hu, I. Huber, S.V. Archontoulis, Coupling machine learning 
+and crop modeling improves crop yield prediction in the US Corn Belt, Sci. Rep. 
+11 (1) (2021) 1 – 15, https://doi.org/10.1038/S41598-020-80820-1 . 
+SUBJMETA = 1736,2668,449,631;KWRD = PLANT + ECOLOGY,PLANT +
+PHYSIOLOGY.
+[127] S. Er-Raki, E. Bouras, J.C. Rodriguez, C.J. Watts, C. Lizarraga-Celaya, 
+A. Chehbouni, Parameterization of the AquaCrop model for simulating table 
+grapes growth and water productivity in an arid region of Mexico, Agric. Water 
+Manag. 245 (2021) 106585, https://doi.org/10.1016/J.AGWAT.2020.106585 .
+[128] Rallo, G. (2012). Assessing AQUACROP water atress function to evaluate the 
+transpiration reductions of olive mature tree. https://www.academia.edu/900 
+59329/Assessing_AQUACROP_water_atress_function_to_evaluate_the_transpiratio 
+n_reductions_of_olive_mature_tree .
+C. El Hachimi et al.                                                                                                                                                                                                                            Energy Nexus 20 (2025) 100599 
+18 

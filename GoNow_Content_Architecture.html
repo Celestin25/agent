@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoNow Lifecycle Architecture Update</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --text: #333;
+            --light-bg: #f8f9fa;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Print Button - Hidden in PDF */
+        .no-print {
+            text-align: center;
+            padding: 20px;
+            background: #eee;
+            border-bottom: 1px solid #ddd;
+        }
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Typography */
+        h1 { font-size: 32px; font-weight: 800; color: var(--primary); margin-bottom: 5px; }
+        h2 { font-size: 24px; font-weight: 600; color: var(--primary); margin-top: 40px; border-bottom: 2px solid var(--light-bg); padding-bottom: 10px; }
+        h3 { font-size: 18px; font-weight: 600; color: var(--accent); margin-top: 25px; }
+        .subtitle { font-size: 16px; color: #666; margin-bottom: 40px; }
+        
+        /* Architecture Box */
+        .arch-box {
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .flow-step { display: inline-block; padding: 5px 10px; background: white; border: 1px solid #ccc; border-radius: 4px; }
+        .arrow { margin: 0 10px; color: #999; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th { background: var(--primary); color: white; text-align: left; padding: 10px; }
+        td { border: 1px solid var(--border); padding: 10px; vertical-align: top; }
+        tr:nth-child(even) { background: #fafafa; }
+
+        /* Page Break */
+        @media print {
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+            body { font-size: 12px; }
+            .container { padding: 0; max-width: 100%; }
+            a { text-decoration: none; color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print">
+        <button class="btn" onclick="window.print()">🖨️ Save as PDF</button>
+        <p><small>(Select "Save as PDF" in the printer dialog)</small></p>
+    </div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div style="border-bottom: 4px solid var(--primary); padding-bottom: 20px; margin-bottom: 30px;">
+            <h1>GoNow Lifecycle Architecture</h1>
+            <div class="subtitle">UI Content & Logic Specification (Update v2.0)</div>
+            <p><strong>Developed By:</strong> UI Content Team<br>
+            <strong>Date:</strong> February 2026<br>
+            <strong>Reference:</strong> Updates <em>Notification System Optimization</em> (Martin Lubowa)</p>
+        </div>
+
+        <!-- 1. PURPOSE -->
+        <h2>1. Purpose</h2>
+        <p>This document operationalizes the strategy defined in the <em>Notification System Optimization</em> report. While the original report identified the need to reduce 48 notifications to 22, this document provides the <strong>deployment assets</strong> (Templates, Code Logic, Configuration) required to execute that strategy.</p>
+        <p>We have transitioned the platform from a "Silent" state to an active <strong>Lifecycle Engine</strong>, inspired by industry standards (Uber, Airbnb) to drive engagement and providing "Liquidity" to the marketplace.</p>
+
+        <!-- 2. EXECUTIVE SUMMARY -->
+        <h2>2. Executive Summary</h2>
+        <p>We have successfully developed the "Voice" and "Brain" of the communication system.</p>
+        <ul>
+            <li><strong>The Assets:</strong> Created 22 high-fidelity HTML email templates (Responsive, Brand-Aligned).</li>
+            <li><strong>The Logic:</strong> Defined the <code>notification_logic_spec.md</code> to automate the 30-Day User Journey.</li>
+            <li><strong>The Config:</strong> Updated <code>fcm_config.json</code> to align with frontend categories (Beauty, Wellness, etc.).</li>
+        </ul>
+
+        <!-- 3. ARCHITECTURE -->
+        <h2>3. System Architecture</h2>
+        <p>Following the <strong>Uber "Consumer Gateway"</strong> model, we split the logic into three distinct layers to ensure reliability and avoid spam.</p>
+        
+        <div class="arch-box">
+            <strong>The Flow:</strong><br><br>
+            <span class="flow-step">USER ACTION</span> <span class="arrow">➜</span> 
+            <span class="flow-step">BACKEND TRIGGER</span> <span class="arrow">➜</span> 
+            <span class="flow-step">LOGIC CORE (The Brain)</span> <span class="arrow">➜</span> 
+            <span class="flow-step">TEMPLATE RENDERER (The Voice)</span> <span class="arrow">➜</span> 
+            <span class="flow-step">DELIVERY (FCM / Mailtrap)</span>
+        </div>
+
+        <h3>The Logic Core Rules</h3>
+        <ol>
+            <li><strong>Frequency Cap:</strong> Max 1 Nurture Email every 2 days (Prevents Fatigue).</li>
+            <li><strong>Priority:</strong> Transactional (Receipts) > Activity (Deals) > Nurture (Education).</li>
+            <li><strong>Channel Split:</strong> Urgent = Push; Permanent = Email.</li>
+        </ol>
+
+        <div class="page-break"></div>
+
+        <!-- 4. CONTENT LIBRARY -->
+        <h2>4. Content Library (The "Storytelling" Layer)</h2>
+        <p>Inspired by <strong>Airbnb's "Belong Anywhere"</strong> strategy, our email content is designed to educate and inspire, not just transact.</p>
+
+        <h3>A. The User Nurture Sequence (30-Day Drip)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th width="15%">Time</th>
+                    <th width="30%">Template Name</th>
+                    <th>Goal & Content Strategy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Day 0</strong></td>
+                    <td><code>customer_welcome.html</code></td>
+                    <td><strong>Trust:</strong> Warm welcome, explain the "GoNow" promise.</td>
+                </tr>
+                <tr>
+                    <td><strong>Day 2</strong></td>
+                    <td><code>customer_education.html</code></td>
+                    <td><strong>Education:</strong> How to find the best deals (Value Prop).</td>
+                </tr>
+                <tr>
+                    <td><strong>Day 6</strong></td>
+                    <td><code>customer_social_proof.html</code></td>
+                    <td><strong>Validation:</strong> "See what others are booking form."</td>
+                </tr>
+                 <tr>
+                    <td><strong>Day 14</strong></td>
+                    <td><code>customer_habit_builder.html</code></td>
+                    <td><strong>Retention:</strong> Encourage the weekly checking habit.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>B. The Seller Acquisition Sequence</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th width="15%">Time</th>
+                    <th width="30%">Template Name</th>
+                    <th>Goal & Content Strategy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Initial</strong></td>
+                    <td><code>seller_intro.html</code></td>
+                    <td><strong>Activation:</strong> "Welcome to the Marketplace."</td>
+                </tr>
+                <tr>
+                    <td><strong>Day 3</strong></td>
+                    <td><code>seller_problem_opp.html</code></td>
+                    <td><strong>Agitation:</strong> "Don't let empty slots cost you money."</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <!-- 5. IMPLEMENTATION SPEC -->
+        <h2>5. Implementation Specification</h2>
+
+        <h3>New FCM Configuration (Topics)</h3>
+        <p>We bridged the gap between the Frontend categories and the Backend push topics.</p>
+        <div class="arch-box">
+            "topics": [<br>
+            &nbsp;&nbsp;"deals_beauty_spa",<br>
+            &nbsp;&nbsp;"deals_wellness",<br>
+            &nbsp;&nbsp;"deals_dining",<br>
+            &nbsp;&nbsp;"deals_events_movies"<br>
+            ]
+        </div>
+
+        <h3>In-App Messaging Strategy</h3>
+        <p>We introduced <code>in_app_messages.json</code> to capture users who have turned off push notifications.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Trigger</th>
+                    <th>Type</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>first_open</code></td>
+                    <td>Modal</td>
+                    <td>"Turn on Notifications to see deals near you."</td>
+                </tr>
+                <tr>
+                    <td><code>cart_abandon</code></td>
+                    <td>Banner</td>
+                    <td>"You have items waiting! expire in 15m."</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>6. Conclusion & Handover</h2>
+        <p>This update completes the UI Content phase of the Notification Optimization project. All assets are located in the <code>/agent</code> repository and are ready for backend integration by the Engineering Team.</p>
+        
+        <p style="margin-top: 50px; text-align: right; color: #777;">
+            <em>Documentation Generated by UI Content Team</em>
+        </p>
+
+    </div>
+
+</body>
+</html>

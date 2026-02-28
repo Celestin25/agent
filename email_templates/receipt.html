@@ -1,0 +1,25 @@
+<!-- Receipt Email Body -->
+<h2>Order Confirmation</h2>
+<p>Hi {{first_name}},</p>
+
+<p>Great news! Your booking at <strong>{{business_name}}</strong> is confirmed.</p>
+
+<div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #007bff; margin: 20px 0;">
+    <p><strong>Order #:</strong> {{order_id}}</p>
+    <p><strong>Date:</strong> {{appointment_date}}</p>
+    <p><strong>Time:</strong> {{appointment_time}}</p>
+    <p><strong>Service:</strong> {{service_name}}</p>
+    <p><strong>Total Paid:</strong> ${{total_amount}}</p>
+</div>
+
+<h3>Instructions:</h3>
+<p>Simply show this email or your in-app ticket when you arrive.</p>
+
+<div style="text-align: center;">
+    <a href="{{order_link}}" class="button">View Order in App</a>
+</div>
+
+<p>Need to reschedule? <a href="{{support_link}}">Contact Support</a>.</p>
+
+<p>Enjoy your deal!<br>
+<strong>The GoNow Team</strong></p>

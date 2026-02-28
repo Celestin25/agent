@@ -1,0 +1,11 @@
+Phase,Week,Action Item,Responsible,Status,Notes
+Phase 1: Foundation,Week 1,Admin Panel Access & Training,Meka / Martin,Pending,Need 'Super User' credentials to configure email tools.
+Phase 1: Foundation,Week 1,Validate CRM Field Mapping,Celestin,In Progress,Confirm backend API returns all 'Segmentation' fields listed in the CRM tab.
+Phase 1: Foundation,Week 1,Update FCM Config,Dev Team,Ready,"Align Push Topics with Frontend Categories (Beauty, Wellness, etc.)."
+Phase 2: Content Setup,Week 2,Upload Email Templates,Celestin,Ready,Upload the 22 HTML templates to Mailtrap/System.
+Phase 2: Content Setup,Week 2,Configure Email Renderer,Celestin,Pending,Implement the Python script to auto-inject Headers/Footers.
+Phase 2: Content Setup,Week 2,Define Trigger Logic,Celestin,In Progress,"Map 'Welcome' email to 'Signup' event, etc."
+Phase 3: Automation,Week 3,Setup Customer 30-Day Drip,Celestin,Pending,"Configure Cron jobs for Day 0, 2, 6, 14 notifications."
+Phase 3: Automation,Week 3,Setup Seller Nurture Flow,Celestin,Pending,Configure 'Lead' to 'Active' conversion emails.
+Phase 4: Launch,Week 4,End-to-End Testing,QA / Celestin,Pending,Verify User Sign Up triggers the correct Welcome email.
+Phase 4: Launch,Week 4,Go Live Monitoring,All,Pending,Monitor open rates and deliverability.

@@ -1,0 +1,11 @@
+Category,Field Name,Data Type,Example,Purpose
+Identity,Vendor ID,UID,vnd_98765,Unique System ID
+Identity,Business Name,String,Glow Spa Kigali,Display Name
+Identity,Owner Name,String,Martin L.,Relationship Management
+Identity,Contact Email,Email,info@glowspa.rw,Business Comms
+Business Profile,Category,String,Wellness,Search Categorization
+Business Profile,Operating Hours,JSON,{Mon-Fri: 9-5},Booking Availability
+Business Profile,Verification Docs,Boolean,TRUE,Trust & Safety
+Performance,Active Deals,Integer,2,Inventory Health
+Performance,Total Revenue,Currency,"500,000 RWF",Value Tiering
+Performance,Rating Score,Decimal,4.8,Quality Control

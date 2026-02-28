@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoNow – UM6P Explorer Application: Sections 3.5 & 3.6</title>
+  <style>
+    :root {
+      --accent: #2563eb; --accent-light: #eff6ff;
+      --green: #16a34a; --green-light: #f0fdf4;
+      --border: #e5e7eb; --bg: #f8fafc;
+      --text: #1a1a1a; --muted: #555;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Georgia', serif; line-height: 1.65; color: var(--text); max-width: 820px; margin: 0 auto; padding: 2.5rem 2rem; font-size: 11pt; }
+    h1 { font-size: 1.65rem; margin: 0 0 0.4rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.4rem; }
+    h2 { font-size: 1.2rem; margin: 2.5rem 0 0.6rem; border-left: 4px solid var(--accent); padding-left: 0.6rem; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 0.4rem; font-weight: 700; }
+    p { margin: 0.6rem 0; }
+    ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+    li { margin: 0.35rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: var(--bg); font-weight: 600; }
+    tr:nth-child(even) td { background: #fcfcff; }
+    .meta { font-size: 0.88rem; color: var(--muted); background: var(--bg); border: 1px solid var(--border); padding: 0.8rem 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+    .callout { padding: 0.9rem 1.1rem; border-radius: 0 4px 4px 0; margin: 1rem 0; }
+    .callout.blue { background: var(--accent-light); border-left: 4px solid var(--accent); }
+    .callout.green { background: var(--green-light); border-left: 4px solid var(--green); }
+    .card { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 0.8rem 1rem; margin: 0.6rem 0; }
+    .card strong { color: var(--accent); }
+    .total-row td { background: #1e3a5f !important; color: #fff; font-weight: 700; }
+    .subtotal-row td { background: #eef2ff !important; font-weight: 600; font-style: italic; }
+    .note { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-top: 0.4rem; }
+    .tag { display: inline-block; font-size: 0.72rem; padding: 0.05rem 0.45rem; border-radius: 999px; font-family: sans-serif; font-weight: 600; vertical-align: middle; margin-left: 0.25rem; color: #fff; }
+    .tag.blue { background: var(--accent); } .tag.gray { background: #888; }
+    .toc { background: var(--bg); border: 1px solid var(--border); padding: 0.9rem 1.1rem; border-radius: 4px; margin: 1rem 0; }
+    .toc ol { padding-left: 1.1rem; } .toc li { margin: 0.2rem 0; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .field-header { font-size: 1rem; font-weight: 700; color: #2563eb; margin: 1.8rem 0 0.4rem; }
+    .field-total { font-size: 0.9rem; font-weight: 600; color: #2563eb; margin: 0.2rem 0 1rem; }
+    .form-table th:first-child { width: 4%; }
+    .form-table th:nth-child(2) { width: 60%; }
+    .form-table th:nth-child(3) { width: 18%; }
+    .form-table th:last-child { width: 18%; }
+    .disclaimer { font-size: 0.82rem; color: var(--muted); border: 1px solid var(--border); background: var(--bg); padding: 0.8rem 1rem; border-radius: 4px; margin-top: 2rem; }
+    @media print { body { padding: 1rem; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>GoNow — UM6P Explorer Application</h1>
+  <p style="color:var(--muted);font-style:italic;margin:0.2rem 0 1rem">Sections 3.5 & 3.6 — Learning Plan · Budget</p>
+  <div class="meta">
+    <strong>Program:</strong> UM6P Explorer Innovation Fund — Spring 2026 &nbsp;|&nbsp;
+    <strong>Startup:</strong> GoNow &nbsp;|&nbsp;
+    <strong>Requested:</strong> 166,600 MAD &nbsp;|&nbsp;
+    <strong>Date:</strong> February 24, 2026
+  </div>
+</header>
+
+<div class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#s35">3.5 Learning & Discovery Plan</a> — <a href="#discovery">Discovery</a> · <a href="#hypotheses">Hypotheses</a> · <a href="#segments">Segments</a> · <a href="#mvp">MVP Plan</a></li>
+    <li><a href="#s36">3.6 Budget & Use of Funding</a> — <a href="#breakdown">Breakdown by Application Field</a> · <a href="#milestones">Milestones</a></li>
+  </ol>
+</div>
+
+<main>
+
+<!-- ══════════════════════════ 3.5 ══════════════════════════ -->
+<section id="s35">
+  <h2>3.5 &nbsp;Learning & Discovery Plan</h2>
+
+  <div class="callout blue">
+    GoNow is a bilingual (AR/FR) peer-to-peer marketplace connecting users with local activity providers — sports coaches, wellness studios, cultural event organizers — in Moroccan cities. Our 6-month cohort plan is built around a <strong>hypothesize → interview → prototype → test</strong> loop.
+  </div>
+
+  <section id="discovery">
+    <h3>Discovery Plan — Months 1–4</h3>
+    <p>We will run <strong>12 formal in-depth interviews in Month 1</strong> (Casablanca & Ben Guerir), scaling to <strong>40+ conversations</strong> across the cohort across two user roles: <em>end-users</em> and <em>activity providers</em>.</p>
+
+    <table>
+      <thead><tr><th>Phase</th><th>Months</th><th>Interview Type</th><th>Count</th><th>Cities</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 — Foundational</strong></td><td>1–2</td><td>Problem & jobs-to-be-done (providers + users)</td><td>12</td><td>Casablanca, Ben Guerir</td></tr>
+        <tr><td><strong>2 — Solution Validation</strong></td><td>3–4</td><td>Prototype usability walkthroughs</td><td>16</td><td>Casablanca, Rabat</td></tr>
+        <tr><td><strong>3 — Pilot Debrief</strong></td><td>5–6</td><td>Post-pilot interviews + NPS surveys</td><td>12</td><td>All cities</td></tr>
+        <tr><td colspan="3"><strong>Total</strong></td><td><strong>40</strong></td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Method:</strong> Jobs-to-Be-Done framework, Mom Test scripting, recorded sessions (with consent), synthesized in bi-weekly sprints with UM6P/MIT mentors.</p>
+  </section>
+
+  <section id="hypotheses">
+    <h3>Specific Hypotheses to Test</h3>
+
+    <div class="card">
+      <strong>H1 — Discovery Pain (Provider Side)</strong><br>
+      <em>"Local providers lose 40%+ of potential bookings because users cannot find or trust them through WhatsApp/Instagram."</em><br>
+      <strong>Test:</strong> Trace last 10 booking inquiries — source & conversion rate. &nbsp;<strong>Pass:</strong> ≥ 70% confirm the drop-off.
+    </div>
+    <div class="card">
+      <strong>H2 — Willingness to Pay (User Side)</strong><br>
+      <em>"Urban Moroccan users (18–35) will pay a 5–10% convenience fee to book a verified local experience instantly rather than negotiate over WhatsApp."</em><br>
+      <strong>Test:</strong> Figma prototype with explicit pricing. &nbsp;<strong>Pass:</strong> ≥ 60% complete flow without objecting to the fee.
+    </div>
+    <div class="card">
+      <strong>H3 — Trust as Primary Barrier</strong><br>
+      <em>"The #1 reason users don't book from informal providers is absence of verified reviews and secure payment — not price or availability."</em><br>
+      <strong>Test:</strong> Card-sort: users rank top barriers. &nbsp;<strong>Pass:</strong> Trust/payment ranks #1 or #2 for ≥ 65% of participants.
+    </div>
+    <div class="card">
+      <strong>H4 — Provider Self-Onboarding</strong><br>
+      <em>"Providers will self-onboard on GoNow in ≤ 15 minutes with no technical help and no upfront cost."</em><br>
+      <strong>Test:</strong> Unmoderated usability test with screen recording. &nbsp;<strong>Pass:</strong> Median time ≤ 15 min; ≤ 2 critical errors per session.
+    </div>
+    <div class="card">
+      <strong>H5 — Notification-Driven Retention</strong><br>
+      <em>"Users who receive a personalized push notification within 24h of sign-up are 2× more likely to complete their first booking."</em><br>
+      <strong>Test:</strong> A/B pilot in Month 5. &nbsp;<strong>Pass:</strong> Booking rate in notification arm ≥ 2× control.
+    </div>
+  </section>
+
+  <section id="segments">
+    <h3>Markets & User Segments to Explore</h3>
+    <table>
+      <thead><tr><th>Segment</th><th>Profile</th><th>Core Question</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Urban Young Professionals</strong></td><td>Casablanca/Rabat, 22–35, employed, smartphone-native</td><td>Will they pay for curation & instant booking?</td><td><span class="tag blue">Primary</span></td></tr>
+        <tr><td><strong>University Students</strong></td><td>UM6P, UIR, ENCG; 18–24; budget-conscious</td><td>Can 50–150 MAD/session unlock volume?</td><td><span class="tag blue">Primary</span></td></tr>
+        <tr><td><strong>Freelance Activity Providers</strong></td><td>Independent coaches & instructors, &lt;5 employees</td><td>Will they trust a new platform with their revenue?</td><td><span class="tag blue">Primary</span></td></tr>
+        <tr><td><strong>SME Venues & Studios</strong></td><td>Gyms, yoga studios, escape rooms with fixed capacity</td><td>Can GoNow fill off-peak slots?</td><td><span class="tag gray">Secondary</span></td></tr>
+        <tr><td><strong>Tourists & Expats</strong></td><td>Marrakech, Agadir; international visitors</td><td>Is there a premium experience tier?</td><td><span class="tag gray">Exploratory</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="mvp">
+    <h3>Prototyping & MVP Plan — Months 3–6</h3>
+
+    <div class="callout green">
+      <strong>What we'll build:</strong> A mobile-first bilingual (AR/FR) marketplace — React Native + Firebase — where users browse, book, and pay for local activities, and providers list, manage, and receive payouts.
+    </div>
+
+    <table>
+      <thead><tr><th>Stage</th><th>Months</th><th>Artifact</th><th>Tests</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Lo-Fi Prototype</strong></td><td>1–2</td><td>Figma clickable prototype (user & provider flows)</td><td>Desirability — do people want this?</td></tr>
+        <tr><td><strong>Hi-Fi Prototype</strong></td><td>2–3</td><td>Figma hi-fi + simulated booking (no real payments)</td><td>Usability — can users complete flows unaided?</td></tr>
+        <tr><td><strong>Functional Alpha</strong></td><td>3–5</td><td>React Native app, Firebase backend, real listings & CMI payments</td><td>Feasibility — does the stack hold under real use?</td></tr>
+        <tr><td><strong>Closed Pilot</strong></td><td>5–6</td><td>100 users · 15 providers · 2 cities</td><td>Retention & unit economics</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Success criteria at Demo Day (Month 6):</strong></p>
+    <ul>
+      <li>≥ 100 registered users, ≥ 15 active providers across 2 cities</li>
+      <li>≥ 50 completed real bookings during pilot</li>
+      <li>≥ 40% D30 user retention · Median NPS ≥ 35</li>
+      <li>H1 & H2 validated — or a documented, evidence-based pivot decision</li>
+    </ul>
+  </section>
+</section>
+
+<!-- ══════════════════════════ 3.6 ══════════════════════════ -->
+<section id="s36">
+  <h2>3.6 &nbsp;Budget & Use of Funding</h2>
+  <p>Budget structured to match the <strong>UM6P Explorer application form fields exactly</strong>. All amounts in MAD, Q1 2026 Moroccan market rates. No founder salaries or stipends included.</p>
+
+  <section id="breakdown">
+    <h3>Budget by Application Form Field</h3>
+
+    <!-- ── 2. Software ── -->
+    <p class="field-header">2. Software</p>
+    <table class="form-table">
+      <thead>
+        <tr><th>#</th><th>Short Description</th><th>Amount (MAD)</th><th>Months</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Notebooklm subscriptions</td><td>3,600</td><td>1–6</td></tr>
+        <tr><td>2</td><td>Claude APIs Subscriptions</td><td>6,000</td><td>2–6</td></tr>
+        <tr><td>3</td><td>Survey & research tools (Typeform Pro, 6 months)</td><td>1,800</td><td>1–6</td></tr>
+      </tbody>
+    </table>
+    <p class="field-total">Software Total: 11,400 MAD</p>
+
+    <!-- ── 3. Hardware ── -->
+    <p class="field-header">3. Hardware</p>
+    <table class="form-table">
+      <thead>
+        <tr><th>#</th><th>Short Description</th><th>Amount (MAD)</th><th>Months</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>—</td><td>0</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="field-total">Hardware Total: 0 MAD</p>
+
+    <!-- ── 4. Web/App Development ── -->
+    <p class="field-header">4. Web/App Development</p>
+    <table class="form-table">
+      <thead>
+        <tr><th>#</th><th>Short Description</th><th>Amount (MAD)</th><th>Months</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Partner development and outreach — 120 hrs × 350 MAD/hr</td><td>42,000</td><td>2–5</td></tr>
+        <tr><td>2</td><td>DevOps and third-party services</td><td>6,000</td><td>3–6</td></tr>
+      </tbody>
+    </table>
+    <p class="field-total">Web/App Development Total: 48,000 MAD</p>
+
+    <!-- ── 5. Materials and Services ── -->
+    <p class="field-header">5. Materials and Services</p>
+    <table class="form-table">
+      <thead>
+        <tr><th>#</th><th>Short Description</th><th>Amount (MAD)</th><th>Months</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>CMI Morocco payment gateway — setup fee + test transactions</td><td>8,000</td><td>3–4</td></tr>
+        <tr><td>2</td><td>Legal T&Cs, privacy policy, CNDP compliance (Moroccan firm)</td><td>18,000</td><td>2–3</td></tr>
+        <tr><td>3</td><td>Fiscal registration advisory (auto-entrepreneur / SARL)</td><td>5,000</td><td>1–2</td></tr>
+        <tr><td>4</td><td>Arabic & French content/translation (app copy, onboarding)</td><td>6,000</td><td>3–5</td></tr>
+        <tr><td>5</td><td>Provider onboarding workshops × 4 events (venue, refreshments)</td><td>4,000</td><td>3–5</td></tr>
+      </tbody>
+    </table>
+    <p class="field-total">Materials and Services Total: 41,000 MAD</p>
+
+    <!-- ── 6. Advertising and Marketing ── -->
+    <p class="field-header">6. Advertising and Marketing</p>
+    <table class="form-table">
+      <thead>
+        <tr><th>#</th><th>Short Description</th><th>Amount (MAD)</th><th>Months</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Pilot user acquisition — Meta/Instagram micro-ads (2 months)</td><td>12,000</td><td>5–6</td></tr>
+        <tr><td>2</td><td>Marketing communication (branding, content, and social media)</td><td>17,600</td><td>1–2</td></tr>
+      </tbody>
+    </table>
+    <p class="field-total">Advertising and Marketing Total: 29,600 MAD</p>
+
+    <!-- ── 7. Travel ── -->
+    <p class="field-header">7. Travel</p>
+    <table class="form-table">
+      <thead>
+        <tr><th>#</th><th>Short Description</th><th>Amount (MAD)</th><th>Months</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Intercity travel Casablanca ↔ Ben Guerir ↔ Rabat (train + taxi, ~24 trips)</td><td>7,200</td><td>1–4</td></tr>
+        <tr><td>2</td><td>Field visit logistics & printed materials</td><td>3,000</td><td>1–3</td></tr>
+      </tbody>
+    </table>
+    <p class="field-total">Travel Total: 10,200 MAD</p>
+
+    <!-- ── 8. Other Expenses ── -->
+    <p class="field-header">8. Other Expenses</p>
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0 0.5rem">(list stipend requests here if you are requesting any, see question 3.6 on the application)</p>
+    <table class="form-table">
+      <thead>
+        <tr><th>#</th><th>Short Description</th><th>Amount (MAD)</th><th>Months</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Interview incentives — 40 participants × 100 MAD</td><td>4,000</td><td>1–4</td></tr>
+        <tr><td>2</td><td>Mentor session logistics & reimbursements</td><td>3,000</td><td>1–6</td></tr>
+        <tr><td>3</td><td>Reserve for regulatory fees, hardware, emergency travel, or iteration cycles</td><td>19,400</td><td>Any</td></tr>
+      </tbody>
+    </table>
+    <p class="field-total">Other Expenses Total: 26,400 MAD</p>
+
+    <!-- ── Project Total ── -->
+    <table style="margin-top:1.5rem">
+      <tbody>
+        <tr class="total-row">
+          <td style="width:62%"><strong>PROJECT TOTAL</strong></td>
+          <td style="width:18%"><strong>166,600 MAD</strong></td>
+          <td style="width:20%"><strong>Months 1–6</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">* Partner development rate 350 MAD/hr reflects Q1 2026 Moroccan freelance benchmark. Legal budget (18,000 MAD) covers full T&Cs, privacy policy, and CNDP compliance draft. No founder salaries or stipends included.</p>
+  </section>
+
+  <section id="milestones">
+    <h3>What Each Budget Line Enables</h3>
+    <table>
+      <thead><tr><th>Application Field</th><th>Milestone or Learning Unlocked</th><th>By Month</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Software</strong></td><td>AI tooling (Notebooklm, Claude) active for research synthesis; Typeform surveys capturing user feedback throughout</td><td>1</td></tr>
+        <tr><td><strong>Web/App Development</strong></td><td>Functional Alpha built by partner dev team; DevOps pipeline live; app deployable to iOS & Android stores</td><td>5</td></tr>
+        <tr><td><strong>Materials & Services</strong></td><td>CMI payments live; CNDP-compliant legal docs; SARL structure ready; Arabic/French copy shipped; 4 provider events held</td><td>4</td></tr>
+        <tr><td><strong>Advertising & Marketing</strong></td><td>100 pilot users & 15 providers recruited; brand identity ready for Demo Day investor pitch</td><td>6</td></tr>
+        <tr><td><strong>Travel</strong></td><td>40 interviews completed across Casablanca, Ben Guerir & Rabat; validated ICP personas documented</td><td>4</td></tr>
+        <tr><td><strong>Other Expenses</strong></td><td>All 40 interviewees compensated; mentor sessions executed; contingency covers unplanned iteration costs</td><td>6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout green">
+      <strong>By Demo Day (Month 6):</strong> GoNow will have completed 40+ customer interviews, validated 5 core hypotheses, shipped a live bilingual marketplace MVP with real CMI payments, and generated quantitative pilot data — the evidence base for a 2–5M MAD pre-seed raise immediately after the cohort.
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer>
+  <div class="meta" style="margin-top:2rem">
+    <strong>GoNow / UM6P Explorer Spring 2026</strong> &nbsp;|&nbsp; Prepared: February 24, 2026<br>
+    Contact: <a href="mailto:explorer@um6pventures.com">explorer@um6pventures.com</a> &nbsp;|&nbsp; +212 6 04 09 73 80
+  </div>
+  <div class="disclaimer">
+    All budget figures are estimates based on Moroccan market rates (Q1 2026). No founder salaries or stipends are included. Expenditures will be tracked and reported per UM6P Explorer program requirements.
+  </div>
+</footer>
+
+</body>
+</html>

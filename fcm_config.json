@@ -1,0 +1,474 @@
+{
+  "fcm_configuration": {
+    "provider": "Firebase Cloud Messaging",
+    "constraints": {
+      "max_pushes_per_day_per_user": 5,
+      "quiet_hours_local_time": "22:00-08:00"
+    },
+    "topics": [
+      "deals_beauty_spa",
+      "deals_wellness",
+      "deals_dining",
+      "deals_events_movies",
+      "deals_group_classes",
+      "deals_services"
+    ]
+  },
+  "notifications": [
+    {
+      "id": "B-03",
+      "category": "Marketing",
+      "trigger": "new_deal_posted",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "New Deal Alert! 🚨",
+      "body": "Check out this new deal in {{category}} before it's gone!",
+      "data": {
+        "deal_id": "{{deal_id}}",
+        "action": "view_deal"
+      }
+    },
+    {
+      "id": "B-06",
+      "category": "Marketing",
+      "trigger": "cart_abandoned_1h",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "Still interested? 👀",
+      "body": "It’s not too late to grab the deal in your cart. 2 spots left!",
+      "data": {
+        "cart_id": "{{cart_id}}",
+        "action": "view_cart"
+      }
+    },
+    {
+      "id": "B-09",
+      "category": "Order Details",
+      "trigger": "order_reminder_24h",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "Your deal is tomorrow! ⏰",
+      "body": "You have an appointment at {{business_name}} tomorrow at {{time}}.",
+      "data": {
+        "order_id": "{{order_id}}",
+        "action": "view_order"
+      }
+    },
+    {
+      "id": "B-10",
+      "category": "Order Details",
+      "trigger": "order_reminder_1h",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "Your deal is in 1 hour! ⏳",
+      "body": "Get ready! Your appointment at {{business_name}} is coming up.",
+      "data": {
+        "order_id": "{{order_id}}",
+        "action": "view_order"
+      }
+    },
+    {
+      "id": "S-05",
+      "category": "Order Details",
+      "trigger": "new_order_received",
+      "audience": "seller",
+      "priority": "high",
+      "title": "New Order! 🎉",
+      "body": "You just got a new booking from {{customer_name}}. Check it out now.",
+      "data": {
+        "order_id": "{{order_id}}",
+        "action": "manage_order"
+      }
+    },
+    {
+      "id": "S-09",
+      "category": "Order Details",
+      "trigger": "order_cancelled",
+      "audience": "seller",
+      "priority": "high",
+      "title": "Order Cancelled ❌",
+      "body": "Order #{{order_id}} has been cancelled. Tap to see details.",
+      "data": {
+        "order_id": "{{order_id}}",
+        "action": "view_cancellation"
+      }
+    },
+    {
+      "id": "TX-01",
+      "category": "Order Details",
+      "trigger": "order_receipt",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "Order Confirmed",
+      "body": "Your booking at {{business_name}} is confirmed. Total: ${{total_amount}}",
+      "data": {
+        "order_id": "{{order_id}}",
+        "action": "view_ticket"
+      }
+    },
+    {
+      "id": "ACT-01",
+      "category": "Marketing",
+      "trigger": "new_deals_in_area",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "New Deals in {{city}} 📍",
+      "body": "{{deal_count}} new deals just dropped near {{zip_code}}. Look fast!",
+      "data": {
+        "zip_code": "{{zip_code}}",
+        "action": "view_feed"
+      }
+    },
+    {
+      "id": "NUR-01",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_0",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "Welcome to GoNow 🎉",
+      "body": "Welcome aboard, {{first_name}}! Here is how to snag your first deal.",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "open_welcome_email"
+      }
+    },
+    {
+      "id": "NUR-02",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_2",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "Why GoNow? 💡",
+      "body": "Did you know? GoNow deals are last-minute openings from top local spots.",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "open_education_email"
+      }
+    },
+    {
+      "id": "NUR-03",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_4",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "What do you like? ❤️",
+      "body": "Tell us your preferences so we can send deals you'll love.",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "set_preferences"
+      }
+    },
+    {
+      "id": "NUR-04",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_6",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "Local spots are joining 👀",
+      "body": "See which of your favorite local businesses are on GoNow.",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "view_partners"
+      }
+    },
+    {
+      "id": "NUR-05",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_8",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "Invite Friends 🎁",
+      "body": "Invite friends and earn rewards when we launch!",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "invite_friends"
+      }
+    },
+    {
+      "id": "NUR-06",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_11",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "Why we built this 🛠️",
+      "body": "A quick note from our founders on the mission behind GoNow.",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "read_story"
+      }
+    },
+    {
+      "id": "NUR-07",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_14",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "Launching Soon! ⏳",
+      "body": "GoNow is launching in your city very soon. Get ready.",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "view_countdown"
+      }
+    },
+    {
+      "id": "NUR-08",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_17",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "Sneak Peek 🫣",
+      "body": "See a preview of the deals dropping first.",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "view_preview"
+      }
+    },
+    {
+      "id": "NUR-09",
+      "category": "Onboarding",
+      "trigger": "user_signup_day_19",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "Almost Live 🚀",
+      "body": "Don't miss the first drops. Keep an eye out!",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "enable_notifications"
+      }
+    },
+    {
+      "id": "LNCH-01",
+      "category": "Marketing",
+      "trigger": "launch_day",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "It's Live! 🎉",
+      "body": "GoNow deals just dropped. Check them out now!",
+      "data": {
+        "city": "{{city}}",
+        "action": "view_feed"
+      }
+    },
+    {
+      "id": "LNCH-02",
+      "category": "Marketing",
+      "trigger": "launch_day_plus_2",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "New Deals Added",
+      "body": "Fresh deals just landed near you. Grab them before they're gone.",
+      "data": {
+        "city": "{{city}}",
+        "action": "view_feed"
+      }
+    },
+    {
+      "id": "LNCH-03",
+      "category": "Marketing",
+      "trigger": "launch_day_plus_4",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "Get Deal Texts 📱",
+      "body": "Want the fastest alerts? Opt-in to SMS texts.",
+      "data": {
+        "user_id": "{{user_id}}",
+        "action": "enable_sms"
+      }
+    },
+    {
+      "id": "LNCH-04",
+      "category": "Marketing",
+      "trigger": "launch_day_plus_6",
+      "audience": "buyer",
+      "priority": "high",
+      "title": "Going Fast 🔥",
+      "body": "These deals are selling out. See what's popular.",
+      "data": {
+        "city": "{{city}}",
+        "action": "view_popular"
+      }
+    },
+    {
+      "id": "LNCH-05",
+      "category": "Marketing",
+      "trigger": "launch_day_plus_9",
+      "audience": "buyer",
+      "priority": "normal",
+      "title": "Don't miss out",
+      "body": "Your next great experience is waiting. Browse deals.",
+      "data": {
+        "city": "{{city}}",
+        "action": "view_feed"
+      }
+    },
+    {
+      "id": "S-NUR-01",
+      "category": "Seller Onboarding",
+      "trigger": "seller_signup_incomplete_1d",
+      "audience": "seller",
+      "priority": "high",
+      "title": "1 step away 👟",
+      "body": "Finish your profile to start unlocking new revenue.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "complete_profile"
+      }
+    },
+    {
+      "id": "S-NUR-02",
+      "category": "Seller Onboarding",
+      "trigger": "seller_signup_incomplete_3d",
+      "audience": "seller",
+      "priority": "high",
+      "title": "Missed bookings? 📉",
+      "body": "Every day you wait is a missed opportunity. Complete setup now.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "complete_profile"
+      }
+    },
+    {
+      "id": "S-NUR-03",
+      "category": "Seller Onboarding",
+      "trigger": "seller_signup_incomplete_5d",
+      "audience": "seller",
+      "priority": "normal",
+      "title": "Join the launch 🚀",
+      "body": "Businesses like yours are getting ready. Don't miss out.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "complete_profile"
+      }
+    },
+    {
+      "id": "S-NUR-04",
+      "category": "Seller Onboarding",
+      "trigger": "seller_signup_incomplete_7d",
+      "audience": "seller",
+      "priority": "high",
+      "title": "Get Featured 🌟",
+      "body": "Complete your profile by Friday to get featured placement.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "complete_profile"
+      }
+    },
+    {
+      "id": "S-NUR-05",
+      "category": "Seller Onboarding",
+      "trigger": "seller_signup_incomplete_10d",
+      "audience": "seller",
+      "priority": "normal",
+      "title": "Need help? 🤝",
+      "body": "We can help you set up your profile. Tap to contact support.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "contact_support"
+      }
+    },
+    {
+      "id": "S-NUR-06",
+      "category": "Seller Onboarding",
+      "trigger": "seller_signup_incomplete_14d",
+      "audience": "seller",
+      "priority": "high",
+      "title": "Last chance ⚠️",
+      "body": "Complete setup now to secure your Founding Seller status.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "complete_profile"
+      }
+    },
+    {
+      "id": "S-ACT-01",
+      "category": "Seller Activation",
+      "trigger": "seller_no_deal_1d",
+      "audience": "seller",
+      "priority": "high",
+      "title": "Post your first deal 🏷️",
+      "body": "Let's get you live. Post your first deal today.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "create_deal"
+      }
+    },
+    {
+      "id": "S-ACT-02",
+      "category": "Seller Activation",
+      "trigger": "seller_no_deal_2d",
+      "audience": "seller",
+      "priority": "normal",
+      "title": "Tip: Selling out 💡",
+      "body": "See what makes a deal sell out fast.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "view_tips"
+      }
+    },
+    {
+      "id": "S-ACT-03",
+      "category": "Seller Activation",
+      "trigger": "seller_no_deal_4d",
+      "audience": "seller",
+      "priority": "normal",
+      "title": "Success Story 🏆",
+      "body": "See how this spa filled 14 slots in 3 days.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "view_case_study"
+      }
+    },
+    {
+      "id": "S-ACT-04",
+      "category": "Seller Activation",
+      "trigger": "seller_no_deal_6d",
+      "audience": "seller",
+      "priority": "high",
+      "title": "Prime Time ⏰",
+      "body": "Customers are searching right now. Post a deal!",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "create_deal"
+      }
+    },
+    {
+      "id": "S-ACT-05",
+      "category": "Seller Activation",
+      "trigger": "seller_no_deal_7d",
+      "audience": "seller",
+      "priority": "high",
+      "title": "Free Boost 🚀",
+      "body": "Post by Sunday and we'll boost your deal for free.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "create_deal"
+      }
+    },
+    {
+      "id": "S-ACT-06",
+      "category": "Seller Activation",
+      "trigger": "seller_no_deal_10d",
+      "audience": "seller",
+      "priority": "normal",
+      "title": "Demand is high 📈",
+      "body": "Customers are looking for deals. Give them one!",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "create_deal"
+      }
+    },
+    {
+      "id": "S-ACT-07",
+      "category": "Seller Activation",
+      "trigger": "seller_no_deal_14d",
+      "audience": "seller",
+      "priority": "high",
+      "title": "Revenue is waiting 💰",
+      "body": "Don't leave money on the table. Post a deal now.",
+      "data": {
+        "seller_id": "{{seller_id}}",
+        "action": "create_deal"
+      }
+    }
+  ]
+}

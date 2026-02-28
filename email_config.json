@@ -1,0 +1,30 @@
+{
+  "environment": "development",
+  "providers": {
+    "mailtrap": {
+      "host": "sandbox.smtp.mailtrap.io",
+      "port": 2525,
+      "username": "YOUR_MAILTRAP_USERNAME",
+      "password": "YOUR_MAILTRAP_PASSWORD"
+    },
+    "mailtrap_prod": {
+      "host": "live.smtp.mailtrap.io",
+      "port": 587,
+      "username": "YOUR_MAILTRAP_PROD_USERNAME",
+      "password": "YOUR_MAILTRAP_PROD_PASSWORD"
+    },
+    "sendgrid": {
+      "host": "smtp.sendgrid.net",
+      "port": 587,
+      "username": "apikey",
+      "password": "YOUR_SENDGRID_API_KEY"
+    },
+    "gmail": {
+      "host": "smtp.gmail.com",
+      "port": 587,
+      "username": "YOUR_GMAIL_ADDRESS",
+      "password": "YOUR_GMAIL_APP_PASSWORD"
+    }
+  },
+  "default_sender": "hello@gonow.com"
+}

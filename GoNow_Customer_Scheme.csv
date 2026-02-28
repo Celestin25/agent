@@ -1,0 +1,14 @@
+Category,Field Name,Data Type,Example,Purpose
+Identity,User ID,UID,usr_12345,Unique System ID
+Identity,Full Name,String,Sarah Jones,Personalization
+Identity,Email Address,Email,sarah.j@example.com,Communication Channel
+Identity,Phone Number,String,+250 788...,SMS/Urgent Notifications
+Segmentation,City / Location,String,Kigali,Geo-targeting Deals
+Segmentation,Preferred Categories,List,"['Beauty', 'Wellness']",Interest-based Content
+Segmentation,Device Type,String,Android,Platform optimization
+Lifecycle Status,Account Status,Enum,Active,Active / Inactive / Banned
+Lifecycle Status,Onboarding Stage,Integer,3,Targeting Drip Campaigns (0-4)
+Lifecycle Status,Last App Open,Date,2026-02-14,Re-engagement Triggers
+Engagement,Total Bookings,Integer,5,Loyalty Rewards
+Engagement,Last Purchase Date,Date,2026-02-10,Recency Frequency Analysis
+Engagement,Push Notification Permission,Boolean,TRUE,Channel Availability

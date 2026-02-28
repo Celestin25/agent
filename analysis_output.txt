@@ -1,0 +1,586 @@
+
+
+--- Contents of c:\Users\Lenovo\agent\Analysis-20260212T160159Z-1-001.zip ---
+Analysis/Notification_Optimization.pdf (48163 bytes)
+Analysis/Stripe_Analysis.pdf (51165 bytes)
+Analysis/Email_marketing_Analysis.pdf (43026 bytes)
+Analysis/Data view as a stakeholder.docx (360741 bytes)
+Analysis/Stripe_explanations.pdf (28878 bytes)
+Analysis/Stripe Analysis.docx (19532 bytes)
+Analysis/Payment deepdive.pdf (27284 bytes)
+Analysis/Notifications_Analysis.pdf (35048 bytes)
+
+
+--- Contents of c:\Users\Lenovo\agent\Analysis-20260212T160406Z-1-001.zip ---
+Analysis/Stripe Analysis.docx (19532 bytes)
+Analysis/Notification_Optimization.pdf (48163 bytes)
+Analysis/Data view as a stakeholder.docx (360741 bytes)
+Analysis/Email_marketing_Analysis.pdf (43026 bytes)
+Analysis/Stripe_explanations.pdf (28878 bytes)
+Analysis/Payment deepdive.pdf (27284 bytes)
+Analysis/Stripe_Analysis.pdf (51165 bytes)
+Analysis/Notifications_Analysis.pdf (35048 bytes)
+
+
+--- Contents of c:\Users\Lenovo\agent\Dev Roadmap-20260212T160218Z-1-001.zip ---
+Dev Roadmap/Vibe_Coding_Guide.pdf (204311 bytes)
+Dev Roadmap/GoNow_Bolt.pdf (26848 bytes)
+Dev Roadmap/GoNow_Development_Summary.pdf (26873 bytes)
+Dev Roadmap/GoNow_Tech_Roadmap.pdf (97206 bytes)
+
+
+--- Contents of c:\Users\Lenovo\agent\PRDs-20260212T160223Z-1-001.zip ---
+PRDs/GoNow frontend Developer Documentation.pdf (101634 bytes)
+PRDs/Customer Napkin PRD.docx (305199 bytes)
+PRDs/Napkin PRD (1).docx (13983 bytes)
+PRDs/Business Napkin PRD.docx (16072 bytes)
+PRDs/Napkin PRD (1).pdf (141658 bytes)
+PRDs/GoNow Back-end Developer Documentation.pdf (158376 bytes)
+
+
+--- Head of c:\Users\Lenovo\agent\App Content, Tags & Rules - Categories & Subs.csv ---
+Shape: (22, 7)
+Columns: ['Unnamed: 0', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6']
+        Unnamed: 0              Unnamed: 1         Unnamed: 2 Unnamed: 3               Unnamed: 4                   Unnamed: 5           Unnamed: 6
+0       Categories            Beauty & Spa           Wellness     Dining  Events tickets & Movies   Group Classes & Activities             Services
+1              NaN                     NaN                NaN        NaN                      NaN                          NaN                  NaN
+2   Sub-categories                     NaN                NaN        NaN                      NaN                          NaN                  NaN
+3              NaN                     NaN                NaN        NaN                      NaN                          NaN                  NaN
+4              NaN                    Hair        Acupuncture    Dine-in                    Music                      Fitness    Personal training
+5              NaN                   Nails   Diet & Nutrition    Pick-up                 Concerts                        Hobby             Tutoring
+6              NaN                Eyebrows       Chiropractor        NaN                  Theatre                   Recreation             Coaching
+7              NaN               Eyelashes         Meditation        NaN                    Shows                     Business        Consultations
+8              NaN                 Facials            Therapy        NaN                   Movies                 Professional        Home cleaning
+9              NaN                 Massage               Yoga        NaN                   Sports              Skills Training        Car detailing
+10             NaN            Hair Removal                NaN        NaN             Art Exhibits                    Education        Auto services
+11             NaN   Fillers & Injectables                NaN        NaN                      NaN          Art, Music, Culture         Pet services
+12             NaN  Skin & Body Treatments       Acupuncture         NaN                      NaN                          NaN                  NaN
+13             NaN                     NaN   Diet & Nutrition        NaN         Music & Concerts                          NaN                  NaN
+14             NaN                     NaN       Chiropractic        NaN          Theatre & Shows             Sports & Fitness    Personal training
+15             NaN                    Hair  Meditation & Yoga        NaN                  Movies            Hobby & Recreation        Consultations
+16             NaN                   Nails            Therapy        NaN          Sporting Events      Business & Professional  Tutoring & Coaching
+17             NaN          Brows & Lashes                NaN        NaN             Art Exhibits  Skills Training & Education        Home Services
+18             NaN                 Facials                NaN        NaN                      NaN         Art, Music & Culture        Auto Services
+19             NaN                 Massage                NaN        NaN                      NaN                          NaN         Pet Services
+
+--- Content of c:\Users\Lenovo\agent\App Content, Tags & Rules.xlsx ---
+Sheet names: ['Categories & Subs', 'Cancellation policy', 'Notifications logic', 'All Notifications', 'Email Content', 'Intake form', 'Report an Issue forms']
+
+Sheet: Categories & Subs
+Columns: ['Unnamed: 0', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6']
+        Unnamed: 0              Unnamed: 1         Unnamed: 2 Unnamed: 3               Unnamed: 4                   Unnamed: 5           Unnamed: 6
+0       Categories            Beauty & Spa           Wellness     Dining  Events tickets & Movies   Group Classes & Activities             Services
+1              NaN                     NaN                NaN        NaN                      NaN                          NaN                  NaN
+2   Sub-categories                     NaN                NaN        NaN                      NaN                          NaN                  NaN
+3              NaN                     NaN                NaN        NaN                      NaN                          NaN                  NaN
+4              NaN                    Hair        Acupuncture    Dine-in                    Music                      Fitness    Personal training
+5              NaN                   Nails   Diet & Nutrition    Pick-up                 Concerts                        Hobby             Tutoring
+6              NaN                Eyebrows       Chiropractor        NaN                  Theatre                   Recreation             Coaching
+7              NaN               Eyelashes         Meditation        NaN                    Shows                     Business        Consultations
+8              NaN                 Facials            Therapy        NaN                   Movies                 Professional        Home cleaning
+9              NaN                 Massage               Yoga        NaN                   Sports              Skills Training        Car detailing
+10             NaN            Hair Removal                NaN        NaN             Art Exhibits                    Education        Auto services
+11             NaN   Fillers & Injectables                NaN        NaN                      NaN          Art, Music, Culture         Pet services
+12             NaN  Skin & Body Treatments       Acupuncture         NaN                      NaN                          NaN                  NaN
+13             NaN                     NaN   Diet & Nutrition        NaN         Music & Concerts                          NaN                  NaN
+14             NaN                     NaN       Chiropractic        NaN          Theatre & Shows             Sports & Fitness    Personal training
+15             NaN                    Hair  Meditation & Yoga        NaN                  Movies            Hobby & Recreation        Consultations
+16             NaN                   Nails            Therapy        NaN          Sporting Events      Business & Professional  Tutoring & Coaching
+17             NaN          Brows & Lashes                NaN        NaN             Art Exhibits  Skills Training & Education        Home Services
+18             NaN                 Facials                NaN        NaN                      NaN         Art, Music & Culture        Auto Services
+19             NaN                 Massage                NaN        NaN                      NaN                          NaN         Pet Services
+Sheet: Cancellation policy
+Columns: ['Unnamed: 0', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+                                    Unnamed: 0           Unnamed: 1  Unnamed: 2  Unnamed: 3  Unnamed: 4               Unnamed: 5  Unnamed: 6  Unnamed: 7                                                           Unnamed: 8
+0  No Cancellation message needed on Deal Page                  NaN         NaN         NaN         NaN                      NaN         NaN         NaN                                                                  NaN
+1                                          NaN                  NaN         NaN         NaN         NaN                      NaN         NaN         NaN                                                                  NaN
+2                                          NaN  Today Tix Deal Page         NaN         NaN         NaN  Today Tix Checkout Page         NaN         NaN                                                                  NaN
+3                                          NaN                  NaN         NaN         NaN         NaN                      NaN         NaN         NaN  how long should this page be idle if user doesn't complete payment?
+Sheet: Notifications logic
+Columns: ['Triggers & Notifications', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7']
+                                                                                                                                                                                                                                                                                                                                                                                                                Triggers & Notifications                                                                                                                                                        Unnamed: 1       Unnamed: 2       Unnamed: 3    Unnamed: 4   Unnamed: 5 Unnamed: 6               Unnamed: 7
+0                                                                                                                                                                                                                                                                                                                                                                                                                                    NaN                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+1                                                                                                                                                                                                                                                                                                                                     https://www.ngrow.ai/blog/airbnbs-messaging-tactics-a-deep-dive-into-their-notification-strategies                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+2                                                                                                                                                           Airbnb measures the success of their push notification campaigns using metrics such as click-through rates, conversion rates, and opt-out rates. By continuously monitoring these metrics, Airbnb can optimize their push notification strategy and improve user engagement.                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+3                                                                                                                                                                                                                                                                                                                                                                                                                                    NaN                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+4   In conclusion, Airbnb's push notification strategy is highly effective due to its use of social proof, interactive buttons, personalized recommendations, sense of urgency, last-minute deals, gamification, rich media, segmentation and targeting, and measurement of success. By leveraging these tactics, Airbnb has been able to drive user engagement and increase bookings, making it a leader in the vacation rental market.                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+5                                                                                                                                                                                                                                                                                                                                                                                                                                    NaN                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+6                                                                                                                                                                                                                                                                                                                                                                                                                                    NaN                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+7                                                                                                                                                                                                                                                                                                                              Notifications Settings - all are toggled on by default & user can toggle off (modeled after TooGoodToGo)                                                                                                                                                                NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+8                                                                                                                                                                                                                                                                                                                                            Note:  Classpass and TodayTix do not have a Notifications Settings in their Settings or app                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+9                                                                                                                                                                                                                                                                                                                                                                                                                                    NaN                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+10                                                                                                                                                                                                                                                                                                                                                                                                           Calendar reminders (toggle)                                                                  Automatically add an appointment to your calendar to receive reminders about your upcoming deals              NaN              NaN           NaN          NaN        NaN                      NaN
+11                                                                                                                                                                                                                                                                                                                                                                                                                        Email (toggle)                                                  Receive reminders about your upcoming deals and important updates, recommendations, announcements and promotions              NaN              NaN           NaN          NaN        NaN                      NaN
+12                                                                                                                                                                                                                                                                                                                                                                                                                                   NaN  Note:  If they toggle Email off, the user will still receive the reminder emails and emails related to their account but will not receive the promotional emails              NaN              NaN           NaN          NaN        NaN                      NaN
+13                                                                                                                                                                                                                                                                                                                                                                                                           Push notifications (toggle)                                                                Get reminder alerts and notifications about updates, recommendations, announcements and promotions              NaN              NaN           NaN          NaN        NaN                      NaN
+14                                                                                                                                                                                                                                                                                                                                                                                                                                   NaN                                               Note:  Are we sure this will work with a progressive web app? Can we map out the UX of how this will look and work?              NaN              NaN           NaN          NaN        NaN                      NaN
+15                                                                                                                                                                                                                                                                                                                                                                                                                                   NaN                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+16                                                                                                                                                                                                                                                                                                                                                                                                                              Triggers                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+17                                                                                                                                                                                                                                                                                                                                                                                                                                   NaN                                                                                                                                                               NaN              NaN              NaN           NaN          NaN        NaN                      NaN
+18                                                                                                                                                                                                                                                                                                                                                                                                                           User Status                                                                                                                                                     Journey Stage  If this happens  Then do this...  Message Type  Pop-up Web       Email  App Push when signed in
+Sheet: All Notifications
+Columns: ['User', 'Details', "Martin's Audit", 'Message Type', 'Format', 'Logic / Trigger Rules', 'Content Status ', 'Notes']
+     User                                                                Details  Martin's Audit            Message Type               Format  Logic / Trigger Rules Content Status   Notes
+0   Buyer                                     Thank you for joining the waitlist             NaN              Acct Admin                Email                    NaN        Drafting    NaN
+1   Buyer     We launched, please complete your profile and set up your account.             NaN              Acct Admin                Email                    NaN        Editting    NaN
+2   Buyer                                             Check out our first deal!!             NaN      General Marketing          In App, Push                    NaN       Finalized    NaN
+3   Buyer                                      We think you would like this deal             NaN      General Marketing          In App, Push                    NaN             NaN    NaN
+4   Buyer                               This deal is hot, book before it's gone!             NaN      General Marketing          In App, Push                    NaN             NaN    NaN
+5   Buyer                         It’s not too late to buy the deal in your cart             NaN  Personalized Marketing         In App, Push                    NaN             NaN    NaN
+6   Buyer                                 This deal is going fast. 2 spots left!             NaN      General Marketing          In App, Push                    NaN             NaN    NaN
+7   Buyer                                        Summary of deals you might like             NaN  Personalized Marketing                Email                    NaN             NaN    NaN
+8   Buyer                                           Personalized marketing promo             NaN  Personalized Marketing  Email, Push, In App                    NaN             NaN    NaN
+9   Buyer                Thank you for your purchase here are your order details             NaN           Order Details                Email                    NaN             NaN    NaN
+10  Buyer                                               Your deal is 1 day away!             NaN           Order Details  In App, Push, Email                    NaN             NaN    NaN
+11  Buyer                                               Your deal is 1 hour away             NaN           Order Details  In App, Push, Email                    NaN             NaN    NaN
+12  Buyer                                               Your deal is 30 min away             NaN           Order Details  In App, Push, Email                    NaN             NaN    NaN
+13  Buyer                                 Your deal is around the corner. Enjoy!             NaN           Order Details  In App, Push, Email                    NaN             NaN    NaN
+14  Buyer                                You received a message from your Seller             NaN           Order Details  In App, Push, Email                    NaN             NaN    NaN
+15  Buyer                                        The back and forth email alerts             NaN           Order Details  In App, Push, Email                    NaN             NaN    NaN
+16  Buyer  Did you enjoy your order? How did it go?  Leave a rating, tip, review             NaN           Order Details  In App, Push, Email                    NaN             NaN    NaN
+17  Buyer                                Reminder to leave a rating, tip, review             NaN           Order Details  In App, Push, Email                    NaN             NaN    NaN
+18  Buyer                                Update your credit card or profile info             NaN              Acct Admin                Email                    NaN             NaN    NaN
+19  Buyer                       Please complete our customer satisfaction survey             NaN              Acct Admin                Email                    NaN             NaN    NaN
+Sheet: Email Content
+Columns: ['Unnamed: 0', 'Unnamed: 1']
+    Unnamed: 0                                                                                                                                                                                                                                                                                                                                                                   Unnamed: 1
+0          NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+1          NaN                                      1. Thank you for your interest in becoming a GoNow Seller  - As a next step we'd like to consider your business further and discuss the beta program with you. Please provide at least 3 options of when are you are available for a video call and we'll email a meeting invite. We look forward to learning more about your business.
+2          NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+3          NaN                                                                                                                                                      2. Let's get started - complete the GoNow Seller Registration form - link to the registration form. Once we receive it we will review it and follow up with you if any additional information is needed and next steps.
+4          NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+5          NaN                                                                                                                                             3. Don't forget to submit your GoNow Seller Registration form - we're waiting to hear from you and hope to add you to our platform. If you have questions, don't hesitate to reach out. Don't miss out on deals you can offer...
+6          NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+7          NaN                                             4. Additional Info Needed to set up your GoNow Seller Account - we're missing the following information to set up your account. We need to have all information completed before you can create and sell deals. Please provide... If you need help, email us at support@gonow.digital or call 202....if you'd like to talk live.
+8          NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+9          NaN                  5. Yay! Your GoNow Seller Account is complete- We are excited to welcome you to the GoNow platform to participate in our Beta program. Now let's create your first deal! Link to the deal creation form. If you have questions, email support@gonow.digital. We're here to help you every step of the way. Thank you for being a founding GoNow partner....
+10         NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+11         NaN                                                                                                   6. Are you ready to create your first GoNow deal?  - What are you waiting for? Customers are ready to find you. Link to the deal creation form. We are hear to help you and strategize the best deal for success. Email us at support@ or call if you'd like to talk live.
+12         NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+13         NaN                                                                                              7. Congrats! You got a GoNow order - includes a screenshot of the customer receipt with their name and order ID number. Remind them instructions of how customer will redeem the order. Contact us immediately if you need to cancel or if there is an issue via email or call.
+14         NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+15         NaN  8. Update/Message about your GoNow order # - we are reaching out to let you know your customer has a question...or your customer needs to cancel (without refund)....or your customer would like to reschedule if you are willing to accommodate them. The customer knows that unless you are willing to offer them another time, they will not get a refund for canceling.
+16         NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+17         NaN                                                               9. How did your GoNow deal go?  - Tell us how your Order XX went? Did the customer show up on time? Any issues? What would you do differently next time? How could GoNow improve the overall experience, etc. How would you rate the experience? Will you offer another GoNow deal? Would you refer to others?
+18         NaN                                                                                                                                                                                                                                                                                                                                                                          NaN
+19         NaN                                                                                                                                                                                                                  10. Ready to create your next deal?  GoNow! - link to new deal creation form or they can email us with the updated deal info of a deal they ran previously.
+Sheet: Intake form
+Columns: ['Unnamed: 0']
+                                                                                                           Unnamed: 0
+0   This form should include a toggle on and off for each question so the service provider can choose what they need.
+1                                                                                                                 NaN
+2                                                                                                   Order Intake Form
+3                                                       Please complete to help us provide the best possible service.
+4                                                                                                                 NaN
+5                                                                         Do you have any allergies or sensitivities?
+6                                                                                                                ☐ No
+7                                                                         ☐ Yes → Please specify: ___________________
+8                                                                                                                 NaN
+9                             Do you have any medical conditions, recent injuries, or surgeries we should know about?
+10                                                                                                               ☐ No
+11                                                                        ☐ Yes → Please specify: ___________________
+12                                                                                                                NaN
+13                                                                                 Are you pregnant or breastfeeding?
+14                                                                                                               ☐ No
+15                                                                                                              ☐ Yes
+16                                                                                                                NaN
+17                                                Do you have any areas of concern (pain, tension, or sensitivities)?
+18                                                                                                               ☐ No
+19                                                                        ☐ Yes → Please specify: ___________________
+Sheet: Report an Issue forms
+Columns: ['Unnamed: 0', 'Unnamed: 1']
+                                                                                                                                     Unnamed: 0                                                                    Unnamed: 1
+0                                                                                                          Reference AirBnb's Resolution center                                                                           NaN
+1                                                                         https://blog.madecomfy.com.au/blog/airbnb-resolution-centre-explained                                                                           NaN
+2                                                                                                                                           NaN                                                                           NaN
+3   This form should automatically be associated with the Order #, Order Date and Customer's name so they do not have to type in these details.                                                                           NaN
+4                                                                                                                                           NaN                                                                           NaN
+5                                                                                                          Report an Issue Form (for Customers)                                                                           NaN
+6                                                                     get help with this order or go here for general help (links to help page)                                                                           NaN
+7                                                                                                                                           NaN                                                                           NaN
+8                                                                                                                                           NaN                                                                What happened?
+9                                                                                                                                           NaN                                                        (Check all that apply)
+10                                                                                                                                          NaN                                                                           NaN
+11                                                                                                                                          NaN                                                  ☐ The Seller didn’t show up.
+12                                                                                                                                          NaN                                                                           NaN
+13                                                                                                                                          NaN                                 ☐ The order/service was not what I purchased.
+14                                                                                                                                          NaN                                                                           NaN
+15                                                                                                                                          NaN  ☐ The order/service was incomplete or cut short because the Seller was late.
+16                                                                                                                                          NaN                                                                           NaN
+17                                                                                                                                          NaN               ☐ The quality of the service/product did not meet expectations.
+18                                                                                                                                          NaN                                                                           NaN
+19                                                                                                                                          NaN                             ☐ The Seller was unprofessional or inappropriate.
+
+--- Content of c:\Users\Lenovo\agent\Email Marketing Playbook.xlsx ---
+Sheet names: ['CRM Data scheme', 'Biz Onboarding Form & Strategy', 'Biz Email Calendar', 'Biz Email Copy', 'Customer Sign up form', 'Customer Onboarding Form & Stra', '30-day Customer nurture campaig', 'Post-launch Customer Email Stra', '30-day Customer email copy']
+
+Sheet: CRM Data scheme
+Columns: ['CRM database fields', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3']
+             CRM database fields   Unnamed: 1 Unnamed: 2 Unnamed: 3
+0                            NaN          NaN        NaN        NaN
+1                         Fields  MVP, V1, V2   Customer   Business
+2                           Name          mvp        NaN        NaN
+3                        Address          mvp        NaN        NaN
+4                       Zip code          mvp        NaN        NaN
+5                          Email          mvp        NaN        NaN
+6           Category Preferences          mvp        NaN        NaN
+7                  sign up date           mvp        NaN        NaN
+8         date of first purchase          mvp        NaN        NaN
+9   date of most recent purchase          mvp        NaN        NaN
+10                     Birthdate           v1        NaN        NaN
+11                        Gender           v1        NaN        NaN
+12                           Age           v1        NaN        NaN
+13                           NaN          NaN        NaN        NaN
+14                           NaN          NaN        NaN        NaN
+15                      BUSINESS          NaN        NaN        NaN
+16             Main Contact Name          NaN        NaN        NaN
+17       Secondary Contact  Name          NaN        NaN        NaN
+Sheet: Biz Onboarding Form & Strategy
+Columns: ['Unnamed: 0', 'Unnamed: 1']
+    Unnamed: 0                                                                                                                                                                                      Unnamed: 1
+0          NaN  This is a critical moment for GoNow. Seller onboarding is where marketplaces either unlock liquidity… or stall. I’ll approach this exactly like Uber Eats, Airbnb, OpenTable, and DoorDash do:
+1          NaN                                                                                                                               minimum friction → fast first value → ongoing revenue motivation.
+2          NaN                                                                                                                                                                                             NaN
+3          NaN                                                                                                                                           I’ll break this into 5 parts so it’s easy to execute:
+4          NaN                                                                                                                                  Seller onboarding principles (how the best marketplaces think)
+5          NaN                                                                                                                                            GoNow Seller registration form (exact fields + copy)
+6          NaN                                                                                                                                   Pre-launch Seller nurture strategy (for pre-registered leads)
+7          NaN                                                                                                                                               Post-launch Seller lifecycle & promotion strategy
+8          NaN                                                                                                                                          Comprehensive email tactics chart (organized by phase)
+9          NaN                                                                                                                                                                                             NaN
+10         NaN                                                                                                                                                  1️⃣ Seller onboarding principles (steal these)
+11         NaN                                                                                                                                                                                             NaN
+12         NaN                                                                                                                                                                  Top marketplaces optimize for:
+13         NaN                                                                                                                                                     Speed to first value (first deal live ASAP)
+14         NaN                                                                                                                                               Progressive verification (don’t block activation)
+15         NaN                                                                                                                                                              Education by doing (not long docs)
+16         NaN                                                                                                                                                        Revenue-first messaging (not “features”)
+17         NaN                                                                                                                                                                                             NaN
+18         NaN                                                                                                                                                                                    Golden rule:
+19         NaN                                                                                                                           A seller should be able to list their first deal in under 10 minutes.
+Sheet: Biz Email Calendar
+Columns: ['Business Email Marketing Calendar', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7']
+             Business Email Marketing Calendar                                                   Unnamed: 1           Unnamed: 2                                                   Unnamed: 3            Unnamed: 4                       Unnamed: 5               Unnamed: 6               Unnamed: 7
+0                                          NaN                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+1                This calendar is designed to:                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+2          Drive Seller acquisition pre-launch                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+3          Increase onboarding completion rate                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+4                Accelerate time-to-first-deal                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+5          Increase deal frequency & retention                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+6   Create marketplace liquidity before launch                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+7                                          NaN                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+8                                          NaN         🟣 STAGE 1: PRE-LAUNCH AWARENESS & SELLER ACQUISITION                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+9                                          NaN                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+10                                         NaN  Audience: Cold business list (Bethesda + Montgomery County)                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+11                                         NaN                      Goal: Get Sellers to start registration                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+12                                         NaN                                            Length: 3–4 weeks                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+13                                         NaN                                                          NaN                  NaN                                                          NaN                   NaN                              NaN                      NaN                      NaN
+14                                         NaN                                                         Week          Email Theme                                                 Subject Line               Purpose                      Key Message                      CTA                Incentive
+15                                         NaN                                                       Week 1           Big Reveal  “Meet GoNow: The marketplace built for last-minute revenue”    Introduce platform    What GoNow is + why it exists   Join Early Seller List    Founding Seller badge
+16                                         NaN                                                       Week 1    Problem Agitation                        “Empty chairs are costing you money.”        Create urgency  Unsold inventory = lost revenue         See How It Works  Revenue calculator link
+17                                         NaN                                                       Week 2         How It Works                      “Post a deal. Fill capacity. Get paid.”             Education           3-step model explained  Start Free Registration          No listing fees
+18                                         NaN                                                       Week 2  Social Proof Vision                     “What if every slow Tuesday was booked?”         Future vision            Show potential demand          Claim Your Spot      Early adopter perks
+19                                         NaN                                                       Week 3        Founder Story                    “Why we built GoNow for local businesses”  Emotional connection                  Founder mission  Become a Launch Partner       Priority placement
+Sheet: Biz Email Copy
+Columns: ['Unnamed: 0', 'Unnamed: 1']
+    Unnamed: 0                                                                         Unnamed: 1
+0          NaN                                                                                NaN
+1          NaN                                           📩 PHASE 1: PRE-LAUNCH SELLER ACQUISITION
+2          NaN                                                                                NaN
+3          NaN                                         Goal: Get businesses to start registration
+4          NaN                                             Cadence: 2 emails per week for 4 weeks
+5          NaN                                                                                NaN
+6          NaN                                                         Email 1 — Big Introduction
+7          NaN                                                                                NaN
+8          NaN                        Subject: Meet GoNow: Turn last-minute openings into revenue
+9          NaN                                                                                NaN
+10         NaN                                                               Hi {{BusinessName}},
+11         NaN                                                                                NaN
+12         NaN                                                                      Empty chairs.
+13         NaN                                                            Open appointment slots.
+14         NaN                                                                    Unsold tickets.
+15         NaN                                                                                NaN
+16         NaN  Every business has them — and once that time passes, the revenue is gone forever.
+17         NaN                                                                                NaN
+18         NaN                                                        We built GoNow to fix that.
+Sheet: Customer Sign up form
+Columns: ['Unnamed: 0']
+                                                                                                                Unnamed: 0
+0                                                                                                             Action Item:
+1   1. Reduce the Customer Sign up form to just the following fields.  There is too much info on the current waitlist form
+2                                                                    Name - for personalization in the email, ie. Hey Meka
+3                                                                                                         Email - required
+4                                                                                        Zip code - to target local deals 
+5                                                   What deals are you most interested in?  Choose up to 3 (don't allow 6)
+6                                                                                                                      NaN
+7                                                                                             🔥 GoNow Early Access Signup 
+8                                                                                                                 Headline
+9                                                                          Last-Minute Deals Near You — When You Want Them
+10                                                                                                                     NaN
+11                                                                                                             Subheadline
+12      Score real-time deals on beauty, wellness, food, events, and more — from local businesses with openings right now.
+13                                                                                                                     NaN
+14                                                                                              📝 Form Fields (Exact Copy)
+15                                                                                                Email Address (required)
+16                                                         We’ll only email you when there are great deals worth grabbing.
+17                                                                                   First Name (optional but recommended)
+18                                                                                                                     NaN
+19                                                                                                   First Name (optional)
+Sheet: Customer Onboarding Form & Stra
+Columns: ['Unnamed: 0', 'Unnamed: 1']
+    Unnamed: 0                                                                                                                                                             Unnamed: 1
+0          NaN                                                                                                                                                                    NaN
+1          NaN  Here's a best-in-class 30-day nurture + launch lifecycle built the way Uber, Airbnb, and OpenTable would do it for a local, last-minute deals marketplace like GoNow.
+2          NaN                                                                                                                                                                    NaN
+3          NaN                                                                                                                                                          This assumes:
+4          NaN                                                                                                                                    You’re pre-launching for ~2–3 weeks
+5          NaN                                                                                                                         You’re launching in one or a few local markets
+6          NaN                                                                                                                               Email is primary, SMS opt-in comes later
+7          NaN                                                                                                               Goal = engagement, referrals, and first deal redemptions
+8          NaN                                                                                                                                                                    NaN
+9          NaN                                                                                                                           🧩 Optional Enhancements (Highly Recommended)
+10         NaN                                                                                                                                                                    NaN
+11         NaN                                                                                                                                             🔁 Behavior-Based Branching
+12         NaN                                                                                                       Didn’t open launch email? → Resend with new subject 24 hrs later
+13         NaN                                                                                                                  Clicked but didn’t book? → “Still available” reminder
+14         NaN                                                                                                                             Booked a deal? → Thank you + “What’s next”
+15         NaN                                                                                                                                                                    NaN
+16         NaN                                                                                                                                           📊 Metrics to Track Per Email
+17         NaN                                                                                                                                 You’ll want to set this up from Day 1:
+18         NaN                                                                                                                                                              Open rate
+19         NaN                                                                                                                                                     Click-through rate
+Sheet: 30-day Customer nurture campaig
+Columns: ['Unnamed: 0', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7']
+   Unnamed: 0                                                               Unnamed: 1              Unnamed: 2                  Unnamed: 3                                  Unnamed: 4                                                                                           Unnamed: 5             Unnamed: 6                        Unnamed: 7
+0         NaN                             📬 GoNow 30-Day Nurture → Launch Email Series                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+1         NaN                                                                      NaN                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+2         NaN                                           🟡 PRE-LAUNCH PHASE (Days 0–20)                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+3         NaN                                                                      NaN                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+4         NaN  Goal: Build anticipation, educate, capture preferences, drive referrals                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+5         NaN                                                                      NaN                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+6         NaN                                                                      Day              Email Name              Purpose / Goal                                Subject Line                                                                                    Email Description            Primary CTA                     Notes / Setup
+7     Email 1                                                                    Day 0  Welcome / Confirmation  Confirm signup + set value                        You’re on the list 🎉  Thank them for joining. Explain what GoNow is in 1–2 sentences. Set expectations for what’s coming.    See How GoNow Works  Trigger immediately after signup
+8     Email 2                                                                    Day 2         Value Education             Teach the “why”  How GoNow helps you snag last-minute deals   Short explainer: empty seats, open slots, flexible pricing. Position GoNow as smart + spontaneous.       Get Early Access      Include simple visual or GIF
+9     Email 3                                                                    Day 4      Preference Capture                Segment list              What deals should we send you?                      Ask them to choose deal alerts (beauty, food, events, etc.). Reinforce control.  Choose My Deal Alerts        Links auto-tag preferences
+10    Email 4                                                                    Day 6     Social Proof (Soft)           Build credibility           Local businesses are already in 👀             Tease types of partners joining (no logos yet if early). Emphasize quality + local love.      See What’s Coming       Works even pre-partner lock
+11    Email 5                                                                    Day 8            Referral Ask                   Grow list               Invite friends. Get rewarded.                   Introduce referral incentive (credits, early access, VIP drops). Simple explainer.         Invite Friends            Referral tracking link
+12    Email 6                                                                   Day 11       Behind the Scenes              Humanize brand  We’re building GoNow for moments like this                                          Founder story, why GoNow exists, local focus. Builds trust.      Follow Our Launch          Great for brand affinity
+13    Email 7                                                                   Day 14        Launch Countdown              Create urgency                  Launching soon in [City] ⏳                                  Countdown messaging. What to expect on launch day. Reinforce value.       Be First to Know                     Start urgency
+14    Email 8                                                                   Day 17            Deal Preview                Prime demand          Sneak peek: deals you’ll see first                                           Mock or sample deals (even if illustrative). Show savings.    Unlock Early Access                    High open rate
+15    Email 9                                                                   Day 19  Last Call (Pre-Launch)      Activate fence-sitters    Almost live 👀 Don’t miss the first drops                                                          Final reminder before launch. FOMO + value.   Get Ready for Launch                        Strong CTA
+16        NaN                                                                      NaN                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+17        NaN                                              🟢 LAUNCH PHASE (Days 21–30)                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+18        NaN                                                                      NaN                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+19        NaN       Goal: Drive first visits, clicks, redemptions, and habit formation                     NaN                         NaN                                         NaN                                                                                                  NaN                    NaN                               NaN
+Sheet: Post-launch Customer Email Stra
+Columns: ['Unnamed: 0', 'Unnamed: 1']
+    Unnamed: 0                                                                                                                                                                                                                                                  Unnamed: 1
+0          NaN  This is exactly how the best marketplaces turn “users” into habits. You’re asking the right questions — and yes, everything you mentioned (birthdays, recommendations, cart reminders) is absolutely best practice when done progressively and tastefully.
+1          NaN                                                                                                                                                                                                                                                         NaN
+2          NaN                                                                                                                               Below is a comprehensive, post-launch weekly cadence playbook, modeled after Uber, Airbnb, OpenTable, Booking, DoorDash, etc.
+3          NaN                                                                                                                                                                                                                                       I’ll break this into:
+4          NaN                                                                                                                                                                                                                         Strategic answers to your questions
+5          NaN                                                                                                                                                                                                                          Data you should collect (and when)
+6          NaN                                                                                                                                                                                                                                 A structured weekly cadence
+7          NaN                                                                                                                                                                                                                                                         NaN
+8          NaN                                                                                                                                                                                               A comprehensive chart of email tactics, organized by category
+9          NaN                                                                                                                                                                                                           1️⃣ Quick strategic answers (clear + opinionated)
+10         NaN                                                                                                                                                                                                                              Should you collect birth date?
+11         NaN                                                                                                                                                                                                                                      Yes — but not upfront.
+12         NaN                                                                                                                                                                                                       Collect it later (profile completion, loyalty moment)
+13         NaN                                                                                                                                                                                                          Use it sparingly (birthday week, not just the day)
+14         NaN                                                                                                                                                                                                                     Tie it to experience, not just discount
+15         NaN                                                                                                                                                                                                                                                         NaN
+16         NaN                                                                                                                                                                                                                🎂 “Birthday week treats near you” > “$5 off”
+17         NaN                                                                                                                                                                                                                                                         NaN
+18         NaN                                                                                                                                                                                                          Should you recommend deals based on past behavior?
+19         NaN                                                                                                                                                                                                       100% yes — this should become your #1 revenue driver.
+Sheet: 30-day Customer email copy
+Columns: ['30-day Nurture Email Copy', 'Unnamed: 1']
+   30-day Nurture Email Copy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       Unnamed: 1
+0                        NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              NaN
+1                        NaN                                                                                                                                                                                                                                                                                                                                                                                            Below is the full 30-day nurture + launch email sequence, written in clean, high-performing B2C marketplace style (Uber / Airbnb / OpenTable energy).
+2                        NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Each email is concise, skimmable, and conversion-focused.
+3                        NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              NaN
+4                        NaN                                                                                                                                                                                                                                                                                                                                                                                                                                   I’ve kept personalization tokens generic ({{FirstName}}, {{City}}, {{ZIP}}) so your ESP can handle it cleanly.
+5                        NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              NaN
+6          PRE-LAUNCH EMAILS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              NaN
+7                        NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              NaN
+8                    Email 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Subject:  You’re on the list 🎉
+9                        NaN  Hi {{FirstName}},\n\nWelcome to **GoNow** — you’re officially in 🎉\n\nWe’re building a new way to grab **last-minute deals near you**, from local businesses that have openings *right now* — think beauty, wellness, food, events, and more.\n\nHere’s what happens next:\n\n* We’ll let you know as soon as GoNow launches in your area\n* You’ll get early access to the best deals\n* No spam — just deals worth acting on\n\nWant a quick preview of how it works?\n\n**→ See how GoNow works**\n\nGlad you’re here,\n**The GoNow Team**\n
+10                       NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              NaN
+11                  Email 2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Subject:  How GoNow helps you snag last-minute deals
+12                       NaN                                                                                                                          Ever wonder why great local spots still have empty chairs, open appointments, or unsold tickets?\n\nThat’s where **GoNow** comes in.\n\nBusinesses post **last-minute openings**.\nYou grab the deal.\nEveryone wins.\n\n✔ Real-time availability\n✔ Local businesses\n✔ Deals that don’t sit around long\n\nWe’re launching soon — and early subscribers get first access.\n\n**→ Get early access**\n\n– Team GoNow\n
+13                       NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              NaN
+14                  Email 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Subject: What deals should we send you?
+15                       NaN                                                                                                                                                                                                                                                              We want to send you deals you’ll actually want.\n\nTell us what you’re into — just pick a couple and we’ll handle the rest.\n\nBeauty, food, events, wellness, classes, services — you’re in control.\n\n**→ Choose my deal alerts**\n\n(You can change this anytime.)\n\n– GoNow\n
+16                       NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              NaN
+17                  Email 4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       Subject:  Local businesses are already in 👀
+18                       NaN                                                                                                                                                                                                                             Quick update 👀\n\nLocal businesses in {{City}} are already joining GoNow to fill:\n\n* Open appointments\n* Empty tables\n* Unsold spots\n\nWe’re curating deals so when we launch, you’ll see **quality offers — not clutter**.\n\nWant a sneak peek at what’s coming?\n\n**→ See what’s coming**\n\n– Team GoNow\n
+
+--- Content of c:\Users\Lenovo\agent\KPIs & Google Analytics.xlsx ---
+Sheet names: ['GA Overview', 'Customer Analytics', 'Business Analytics', 'KPIs']
+
+Sheet: GA Overview
+Columns: ['Unnamed: 0', 'Unnamed: 1']
+    Unnamed: 0                                                                                                                                                                                   Unnamed: 1
+0          NaN                           The best marketplaces don’t just “track everything” — they track the few things that explain growth, liquidity, and friction across both sides of the marketplace.
+1          NaN                                                                                                                                                                                          NaN
+2          NaN  I’ll give you a practical, GA4-ready tracking blueprint, modeled on Uber, Airbnb, OpenTable, DoorDash, etc., and tailored to last-minute, local, two-sided commerce like GoNow. To include:
+3          NaN                                                                                                                                                                                          NaN
+4          NaN                                                                                                                                                             Foundational GA setup principles
+5          NaN                                                                                                                                        Customer journey tracking (front door → review & tip)
+6          NaN                                                                                                                                Business (seller) journey tracking (front door → deal closed)
+7          NaN                                                                                                                                   Critical notes on interpreting the data & making decisions
+8          NaN                                                                                                                                                                                          NaN
+9          NaN                                                                                                                               1️⃣ Foundational Google Analytics Principles (Read This First)
+10         NaN                                                                                                                                                                                          NaN
+11         NaN                                                                                                                                                                                Use GA4 with:
+12         NaN                                                                                                                                      Event-based tracking only (no legacy pageview thinking)
+13         NaN                                                                                                                                                     User ID (logged-in users across devices)
+14         NaN                                                                                                                                                                       Custom dimensions for:
+15         NaN                                                                                                                                                                                   City / ZIP
+16         NaN                                                                                                                                                               User type (Customer vs Seller)
+17         NaN                                                                                                                                                              Category (beauty, dining, etc.)
+18         NaN                                                                                                                                                                                          NaN
+19         NaN                                                                                                                                                                                      Deal ID
+Sheet: Customer Analytics
+Columns: ['Customer Google Analytics', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6']
+    Customer Google Analytics                                                  Unnamed: 1   Unnamed: 2                           Unnamed: 3                      Unnamed: 4                    Unnamed: 5                      Unnamed: 6
+0                         NaN                                                         NaN          NaN                                  NaN                             NaN                           NaN                             NaN
+1                         NaN  2️⃣ CUSTOMER JOURNEY ANALYTICS (Front Door → Review & Tip)          NaN                                  NaN                             NaN                           NaN                             NaN
+2                         NaN                         🟦 Customer Analytics Tracking Chart          NaN                                  NaN                             NaN                           NaN                             NaN
+3                         NaN                                               Journey Stage          NaN  What to Track (Events / Properties)                 Data to Capture              Why This Matters              Notes / How to Use
+4                         NaN                                                Landing Page  MVP, V1, V2             page_view, session_start  Source, medium, campaign, city  Measures acquisition quality  Compare channels by conversion
+5                         NaN                                           Value Interaction          MVP         hero_cta_click, scroll_depth         CTA clicked, % scrolled    Tests landing page clarity     Low scroll = weak messaging
+6                         NaN                                                      Signup          MVP        signup_start, signup_complete              Email, ZIP, device               Conversion rate         Drop-off shows friction
+7                         NaN                                             Category Browse          MVP                        category_view              Category, location                Demand signals         Helps prioritize supply
+8                         NaN                                             Search / Filter          MVP                 search, filter_apply         Filters used, time/date                   Intent data             Optimize filters UX
+9                         NaN                                              Deal List View          MVP                      deal_impression               Deal ID, position                 Merchandising              Identify top deals
+10                        NaN                                            Deal Detail View          MVP                            deal_view      Price, discount, time left               Purchase intent                 Key funnel step
+11                        NaN                                             Save / Favorite        V1/V2                            deal_save                         Deal ID                   Soft intent                  Retarget later
+12                        NaN                                                    Cart Add          MVP                          add_to_cart               Deal ID, quantity               Purchase intent        Drop-off is revenue leak
+13                        NaN                                                Cart Abandon          MVP                            cart_exit                     Step exited                  Lost revenue                  Trigger emails
+14                        NaN                                              Checkout Start        V1/V2                       checkout_start                  Payment method                 Funnel health          UX issues surface here
+15                        NaN                                           Purchase Complete          MVP                             purchase            Order ID, value, fee               Core GMV metric                      North star
+16                        NaN                                                Confirmation        V1/V2                      order_confirmed                Fulfillment type                         Trust                 Reduces support
+17                        NaN                                                   Tip Added          MVP                            tip_added                          Amount           Seller satisfaction                  Loyalty signal
+18                        NaN                                            Review Submitted          MVP                        review_submit                    Rating, text               Quality & trust            Detect supply issues
+19                        NaN                                                Repeat Visit          MVP                       session_return           Days since last visit                     Retention                 Habit formation
+Sheet: Business Analytics
+Columns: ['Business Google Analytics', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6']
+    Business Google Analytics                               Unnamed: 1   Unnamed: 2                     Unnamed: 3             Unnamed: 4        Unnamed: 5                     Unnamed: 6
+0                         NaN                                      NaN          NaN                            NaN                    NaN               NaN                            NaN
+1                         NaN  3️⃣ BUSINESS (SELLER) JOURNEY ANALYTICS          NaN                            NaN                    NaN               NaN                            NaN
+2                         NaN               (Front Door → Deal Closed)          NaN                            NaN                    NaN               NaN                            NaN
+3                         NaN                                      NaN          NaN                            NaN                    NaN               NaN                            NaN
+4                         NaN        🟩 Seller Analytics Tracking Chart          NaN                            NaN                    NaN               NaN                            NaN
+5                         NaN                            Journey Stage  MVP, V1, V2                  What to Track        Data to Capture  Why This Matters             Notes / How to Use
+6                         NaN                           Seller Landing          MVP                      page_view       Source, category       Acquisition          Channel effectiveness
+7                         NaN                                CTA Click          MVP               seller_cta_click         Button clicked          Interest              Messaging clarity
+8                         NaN                       Registration Start          MVP            seller_signup_start       Device, category     Funnel health             Friction detection
+9                         NaN                    Registration Complete          MVP         seller_signup_complete       Time to complete        Activation                  Speed matters
+10                        NaN                   Verification Submitted          MVP  verification_start / complete            Method used             Trust  Bottlenecks here stall supply
+11                        NaN                          Dashboard Visit          MVP                 dashboard_view              Frequency        Engagement               Inactive sellers
+12                        NaN                         First Deal Start          MVP              deal_create_start        Category, price        Activation             Critical milestone
+13                        NaN                           Deal Published          MVP                   deal_publish         Inventory size         Liquidity                  Supply growth
+14                        NaN                              Deal Edited          MVP                      deal_edit           Changes made          Learning            Seller optimization
+15                        NaN                              Deal Viewed          MVP        deal_viewed_by_customer            Views count     Demand signal                 Supply quality
+16                        NaN                            First Booking          MVP                  first_booking  Time to first booking    Seller success               Major aha moment
+17                        NaN                        Booking Confirmed          MVP              booking_confirmed        Quantity, value           Revenue                     Seller ROI
+18                        NaN                           Deal Fulfilled          MVP                 deal_fulfilled        Time to fulfill        Ops health                      CX issues
+19                        NaN                             Order Closed          MVP                   order_closed                 Status        Completion               Payout readiness
+Sheet: KPIs
+Columns: ['KPIs', 'Unnamed: 1']
+                                             KPIs   Unnamed: 1
+0                                             NaN          NaN
+1                               List of features   MVP, VI, V2
+2                       Supply (Businesses / LMs)          MVP
+3                     Number of active businesses          MVP
+4                      of LMs posted per day/week          MVP
+5      % of businesses posting at least 1 LM/week          MVP
+6                            Avg LMs per business          MVP
+7                 LM expiration rate (not booked)          MVP
+8                   Number of cancellation by biz          MVP
+9                                             NaN          MVP
+10                             Demand (Customers)          MVP
+11                                            NaN          MVP
+12  of active customers (DAU: Daily active users)          MVP
+13                            LMs viewed per user          MVP
+14                           Add-to-checkout rate          MVP
+15                       Purchase conversion rate          MVP
+16                                            NaN          MVP
+17                         Marketplace Efficiency          MVP
+18                                            NaN          MVP
+19        LM Fill Rate = % of LMs that get booked          MVP
+
+--- Content of c:\Users\Lenovo\agent\GoNow Lean Canvas.docx ---
+GoNow Lean Canvas  - https://www.gonow.digital/
+
+--- Content of c:\Users\Lenovo\agent\Key Terms.docx ---
+Key Terms
+Website or Site - the GoNow.digital website, also referred to as the GoNow Platform.
+Buyers - Customers of GoNow.digital that purchase Deals on the site.
+Sellers - Businesses and Service Providers that provide their offerings for purchase on the GoNow Site.
+Deals - Active listings of services, appointments, tickets or goods (also known collectively as “offerings”) that are available for purchase on the GoNow site.  
+Bookings - Specific deals that are paid in advance (like vouchers) for specific offerings that are redeemable on a specific day and time.  
+Orders - Also referred to as Bookings, are deals that are purchased on the GoNow site by a Buyer who receives a receipt for the purchase.
+Order page - The page where the Buyer enters their payment information to complete the deal purchase
+Order # - The unique number located on the payment receipt for the deal purchased. The business uses this number to redeem/verify the customer to receive the service
+Commission fees- the % of the total deal purchase price GoNow charges for securing a paying customer for a business’s deal.
+Cancellation fees - the discretionary % of the total deal purchase price that GoNow charges business for no shows, late and cancelled appointments.
+Disbursement & Chargeback fees - discretionary fees that incurred from the cost of doing business, administration, financial transactions & general operations.   
+Service fees - fees charged to customers for each purchased order 
+
+--- Content of c:\Users\Lenovo\agent\Stripe Payment requirements.docx ---
+GoNow Stripe Payment Processing Requirements & Flow
+This is the main site for Stripe Docs - https://docs.stripe.com/connect
+Stripe Connect has 3 levels
+Standard
+Express
+Custom
+Both Standard and Express are turn-key solutions that allow some customization.
+Custom is all custom but with plug and play functionality, which means developers and pick and choose what Stripe functionality they want to build (like mixing and matching features from a menu)
+Merchant Stripe Accounts & Fees
+When we set up our GoNow Stripe Account, all the Merchants we sign up will need to create their own Stripe account.  If the Merchant already has a Stripe Account, they can just link to ours.  
+Every month Stripe charges the Merchants a fee to use the platform whether they receive sales that month or not.  We will require that Merchants pay their own platform fee each month.  We need to determine if Stripe can collect the Merchant fee directly from the Merchant each month or if we are responsible for collecting the fee for them and paying Stripe.  
+Stripe requires the Merchants provide their SSN, Tax ID, address, bank info, credit card and other pertinent info for tax and payment process.  
+We can go to Stripe Docs and Ask AI in Stripe Docs to see what specific info they collect to onboard Merchants.  We can include as many fields as we want in our onboarding form but only the integrated fields will link to Stripe.  
+Stripe Transaction Fees
+We pay Stripe for credit card transaction fee of 2.9% + .30 cents.
+There is no charge for refunds.  
+Customer Receipts - Tax & Liability considerations
+Buyers should receive invoices that are branded the “Merchant’s business, powered by GoNow App” to limit our liability if they want to sue.  We need to be careful to position our company as a broker to the deal, a technology platform facilitating the transaction and not offering the service directly.  
+GoNow should collect the taxes on each sales transaction but pass the taxes on to the Merchants to pay their taxes directly so we are only responsible for the taxes on the money we make.  We need to consult with the lawyer about this.  
+GoNow Payment & Processing Requirements
+GoNow collects money from Buyer and then pays Seller based on the following conditions: 
+Buyer Service fee & taxes:
+GoNow charges Buyer 5-6% taxes (based on the state) on each order
+GoNow charges Buyer a 3% service/processing fee on each order
+Seller Service fee: GoNow charges Sellers a 20-30% fee (of the sales price) on each sales transaction.  This fee should be adjustable for each Seller and set up to pay manually or automated.  
+Buyer Refunds:  GoNow can issue the Buyer a full or partial refund. We need to be able to adjust this number.  The refund should include the sales price and taxes but not the service fee.  Is this permissible legally or do we have to refund everything?  
+Seller Cancellation & Late Fees:  GoNow needs the ability to charge the Seller a miscellaneous/ad hoc fee that is either a fixed $$ and/or a % fee that we can adjust.
+Seller Payment Disbursement:  GoNow will hold payments up to 30 days to account for any refunds or disputes.  We want the ability to push payments manually for each transaction and we want the ability to automatically set a date to push payments, i.e. 30 days from Order Close date.  
+Payment should include sales and taxes minus any cancellation/late fees they accrued in the month and commission fees.  
+Closing Order:  Seller must Close the order in the Business Portal to initiate tip & payment.  When the order is closed the Buyer will receive an option to add a tip & leave a review.  
+Buyer Tips:  Buyer can add a tip to the order from the app.  The Buyer will have up to X days to leave a tip.  Once payment to Seller has been made, tips can no longer be accepted for that order.  
+Seller Chargebacks:  If a Buyer is owed a Refund AFTER a Seller has been paid, GoNow needs the ability to deduct the funds the Seller’s sales for that month. If the Seller has not earned enough money to cover the negative balance in the billing/payment, their credit card will be charged.  
+Add-on Services: In Phase 1, any add-on services will be managed by the Seller separately.  In Phase 2, Seller will be able to add on services to an existing GoNow order and payment will go through GoNow for the add-on.   
+QUESTIONS For STRIPE
+Managing Buyer profile and account data - Do buyers on the platform need to create Stripe accounts to make payments?  What information does Stripe collect and store on buyers?
+Is it best that our payment form for Buyers be built in Stripe directly and integrated into our site?  I’d like clarity on what parts of our UI are data fields captured in our platform and then sent to Stripe, vs. data captured in Stripe and then sent to our database.  
+Stripe Onboarding:  We will have our own onboarding form to sign up Merchants/Sellers.  What fields are required for the Stripe payment integration?  How does this work?  Do we create our entire onboarding form on your platform or do we just integrate the fields you need into our platform? 
+Explain how onboarding and business verification works.  What data do you collect and how do you verify businesses joining the platform?  https://stripe.com/connect/marketplaces
+If a business is already registered with Stripe, does this mean you all have already verified them as a business? 
+Does the information to verify a business vary from state to state?  How does verification work and what is required?  Is it universal?  
+Payout accounts can be bank accounts or debit cards. Stripe recommends collecting external account details with the Connect Onboarding web form, which helps you:
+Save design and development time.
+Eliminate the need to store sensitive data such as account and routing numbers on your server.
+Eliminate the need to build form validations when users enter account details.
+Stripe Onboarding Documentation - https://docs.stripe.com/connect/onboarding
+Stripe offers several different onboarding options:
+Stripe-hosted onboarding: Your connected accounts go through the onboarding flow in a Stripe-hosted web form. Stripe-hosted onboarding is a web form hosted by Stripe with your brand’s name, color, and icon, and is localized for all Stripe-supported countries. Stripe-hosted onboarding uses the Accounts API to read an account’s requirements and generate a custom guided flow. It lets the account user upload documents and applies data validation, including real-time verification when possible.
+Additionally, Stripe-hosted onboarding lets existing connected accounts update their business type or previously submitted details.
+Stripe-hosted onboarding with Accounts v1 supports networked onboarding, which allows owners of multiple Stripe accounts to share certain types of business information between them. When they onboard an account, they can reuse that information from an existing account instead of resubmitting it.
+Use Stripe-hosted onboarding if you want Stripe to handle onboarding and reduce the amount of effort for your platform.
+...[truncated]...

@@ -1,0 +1,293 @@
+--- Extracting text from c:\Users\Lenovo\agent\CRM Database Analysis.pdf ---
+
+--- Page 1 ---
+Meka  —  I’m  going  to  design  this  like  a  real  system-of-record  CRM  for  a  high-growth  2-sided  
+marketplace
+ 
+(think
+ 
+Airbnb
+ 
++
+ 
+ClassPass
+ 
++
+ 
+OpenTable
+ 
+hybrid),
+ 
+optimized
+ 
+for:
+ 
+●  Segmentation  ●  Lifecycle  marketing  ●  Behavioral  triggers  ●  Revenue  analytics  ●  Investor  reporting  ●  Sales/account  management  ●  Future  AI  personalization  
+Below  are  two  fully  structured  CRM  tables  organized  by  category.  
+ 
+🧍  CUSTOMER  (BUYER)  CRM  DATABASE  STRUCTURE  
+ 
+1 ⃣  Core  Account  &  Identity  Data  (System  of  Record)  
+Field  Name  Type  Notes  
+Customer_ID  UUID  Primary  Key  
+First_Name  Text   
+Last_Name  Text   
+Full_Name  Calculated   
+Email  Text  (unique)  Login  
+Phone_Number  Text  SMS  marketing  
+Password_Hash  System   
+Account_Status  Enum  Active,  Paused,  Deleted,  Banned  
+Email_Verified  Boolean   
+SMS_Verified  Boolean   
+Signup_Date  DateTime   
+Last_Login_Date  DateTime   
+--- Page 2 ---
+Account_Source  Enum  Organic,  Referral,  Paid  Ads,  Influencer,  Event  
+UTM_Source  Text   
+UTM_Campaign  Text   
+Referral_Code_Used  Text   
+Referred_By_Customer_ID  UUID   
+Referral_Count  Integer    
+2 ⃣  Location  &  Demographics  (Segmentation  Power)  
+Field  Name  Type  Notes  
+Primary_City  Text  Bethesda,  DC,  etc.  
+State  Text   
+Zip_Code  Text   
+Country  Text   
+Latitude  Decimal  Geo-targeting  
+Longitude  Decimal  Geo-targeting  
+Age_Range  Enum  18-24,  25-34,  etc.  
+Gender  Optional  If  captured  
+Household_Type  Enum  Single,  Family,  Couple  
+Student_Status  Boolean   
+Profession_Category  
+Text  Optional  
+ 
+3 ⃣  Preferences  &  Interests  (Behavioral  Targeting)  
+Field  Name  Type  
+Preferred_Categories  Multi-select  
+--- Page 3 ---
+Favorite_Subcategories  Multi-select  
+Price_Sensitivity  Enum  
+Preferred_Times  Multi-select  
+Last_Minute_Preference  Boolean  
+Notification_Preferences_Email  Boolean  
+Notification_Preferences_SMS  Boolean  
+Push_Notifications_Enabled  Boolean  
+Deal_Alert_Frequency  Enum  
+Preferred_Distance_Radius  Integer  (miles)  
+Favorite_Businesses  Array  of  Business_ID  
+Dietary_Preferences  Text  
+Accessibility_Needs  Text   
+4 ⃣  Wallet,  Credits  &  Payments  
+Field  Name  Type  
+GoNow_Credit_Balance  Decimal  
+Lifetime_Credits_Purchased  
+Decimal  
+Lifetime_Credits_Used  Decimal  
+Payment_Methods_On_File  Integer  
+Default_Payment_Type  Enum  
+Total_Lifetime_Spend  Decimal  
+Average_Order_Value  Decimal  
+Refund_Count  Integer  
+Chargeback_Count  Integer   
+--- Page 4 ---
+5 ⃣  Booking  &  Purchase  History  (Transactional  Data)  
+Field  Name  Type  
+Total_Bookings  Integer  
+Completed_Bookings  Integer  
+Canceled_Bookings  Integer  
+No_Show_Count  Integer  
+Last_Booking_Date  DateTime  
+First_Booking_Date  DateTime  
+Most_Frequent_Category  Text  
+Most_Frequent_Business  Business_ID  
+Average_Discount_Redeemed  
+%  
+Peak_Activity_Day  Day  of  week  
+Peak_Activity_Time  Time  
+Lifetime_GMV  Decimal   
+6 ⃣  Engagement  &  Behavioral  Data  (Growth  Gold)  
+Field  Name  Type  
+Last_Email_Open_Date  DateTime  
+Last_Email_Click_Date  DateTime  
+Email_Open_Rate  %  
+Email_Click_Rate  %  
+SMS_Click_Rate  %  
+Push_Click_Rate  %  
+App_Downloaded  Boolean  
+--- Page 5 ---
+Last_App_Session  DateTime  
+Sessions_Last_30_Days  Integer  
+Deals_Viewed_Last_30_Days  
+Integer  
+Search_Terms_Used  Array  
+Saved_Deals_Count  Integer  
+Abandoned_Bookings  Integer  
+Cart_Abandonment_Rate  %   
+7 ⃣  Customer  Lifecycle  &  Scoring  
+Field  Name  Type  
+Lifecycle_Stage  Enum  
+Activation_Date  DateTime  
+Days_Since_Last_Booking  Integer  
+Churn_Risk_Score  0-100  
+Engagement_Score  0-100  
+LTV_Prediction  Decimal  
+Customer_Tier  Bronze,  Silver,  Gold  
+VIP_Status  Boolean   
+8 ⃣  Reviews  &  Social  Proof  
+Field  Name  Type  
+Reviews_Left_Count  Integer  
+Average_Rating_Given  Decimal  
+--- Page 6 ---
+Review_Response_Rate  
+%  
+UGC_Submitted  Boolean   
+9 ⃣  Customer  Support  &  Risk  
+Field  Name  Type  
+Support_Tickets_Count  Integer  
+Last_Support_Interaction  DateTime  
+Fraud_Flag  Boolean  
+Dispute_History  Text  
+Account_Notes  Text  
+ 
+🏢  BUSINESS  (SELLER)  CRM  DATABASE  
+STRUCTURE
+ 
+ 
+1 ⃣  Core  Business  Profile  
+Field  Name  Type  
+Business_ID  UUID  
+Business_Name  Text  
+Owner_Name  Text  
+Primary_Contact_Name  Text  
+Primary_Contact_Email  Text  
+Primary_Contact_Phone  
+Text  
+--- Page 7 ---
+Business_Address  Text  
+City  Text  
+State  Text  
+Zip_Code  Text  
+Latitude  Decimal  
+Longitude  Decimal  
+Website  Text  
+Instagram_Handle  Text  
+Business_Type  Enum  
+Subcategories  Multi-select  
+Number_of_Locations  Integer  
+Year_Founded  Integer  
+Business_Status  Active,  Paused,  Terminated  
+Onboarding_Date  DateTime   
+2 ⃣  Financial  &  Payout  Information  
+Field  Name  Type  
+Banking_On_File  Boolean  
+Payout_Method  Enum  
+Revenue_Share_Rate  %  
+Lifetime_Revenue_Generated  
+Decimal  
+Total_Deals_Posted  Integer  
+Total_Bookings_Received  Integer  
+Total_Payouts  Decimal  
+--- Page 8 ---
+Outstanding_Balance  Decimal  
+Average_Deal_Discount  %  
+Average_Order_Value  Decimal   
+3 ⃣  Deal  Performance  Metrics  
+Field  Name  Type  
+Most_Popular_Deal  Text  
+Top_Performing_Category  Text  
+Conversion_Rate  %  
+Views_Last_30_Days  Integer  
+Bookings_Last_30_Days  Integer  
+Repeat_Customer_Rate  %  
+Customer_Rating  Decimal  
+Review_Count  Integer  
+Cancellation_Rate  %  
+No_Show_Rate  %   
+4 ⃣  Capacity  &  Availability  Data  
+Field  Name  Type  
+Max_Daily_Capacity  Integer  
+Preferred_Days_for_Deals  Multi-select  
+Preferred_Times_for_Deals  Multi-select  
+Last_Minute_Inventory_Enabled  Boolean  
+Auto_Pricing_Enabled  Boolean  
+Blackout_Dates  Text  
+--- Page 9 ---
+ 
+5 ⃣  Marketing  &  Engagement  Data  
+Field  Name  Type  
+Email_Open_Rate  %  
+Email_Click_Rate  %  
+Last_Login_Date  DateTime  
+Portal_Logins_Last_30_Days  Integer  
+Campaign_Participation  Boolean  
+Co-Marketing_Opt_In  Boolean  
+Featured_Partner_Status  Boolean  
+Case_Study_Candidate  Boolean   
+6 ⃣  Sales  &  Relationship  Management  
+Field  Name  Type  
+Account_Manager  Text  
+Sales_Stage  Prospect,  Onboarding,  Active,  Growth,  At  Risk  
+Contract_Start_Date  Date  
+Contract_End_Date  Date  
+Renewal_Date  Date  
+Churn_Risk_Score  0-100  
+Last_Check_In_Date  DateTime  
+Next_Follow_Up_Date  DateTime  
+Notes  Text   
+7 ⃣  Compliance  &  Legal  
+--- Page 10 ---
+Field  Name  Type  
+Business_License_On_File  
+Boolean  
+Insurance_On_File  Boolean  
+Tax_ID  Encrypted  
+Terms_Agreed  Boolean  
+W9_On_File  Boolean  
+Fraud_Flag  Boolean   
+🔥  CRITICAL:  Segmentation  Power  You’ll  Unlock  
+With  this  structure,  you  can  segment  like:  
+Customers  
+●  “High  spenders  who  haven’t  booked  in  30  days”  ●  “Beauty  lovers  who  browse  but  haven’t  purchased”  ●  “Dining  customers  within  5  miles  of  Bethesda”  ●  “Users  who  only  book  on  Fridays”  ●  “At-risk  customers  with  churn  score  >70”  
+Businesses  
+●  “Spas  with  low  utilization  Mon-Wed”  ●  “Top-rated  businesses  with  low  repeat  rate”  ●  “High  capacity  restaurants  not  using  last-minute  pricing”  ●  “Businesses  at  risk  of  churn  with  low  portal  logins”  
+ 
+🧠  Advanced  Recommendation  
+Do  NOT  rely  only  on  flat  CRM  tables.  
+You  should  architect:  
+--- Page 11 ---
+●  Customer  Table  ●  Business  Table  ●  Transactions  Table  ●  Deal  Table  ●  Interaction/Event  Log  Table  
+Behavioral  events  should  live  in  a  separate  event  log  (view,  click,  search,  booking,  cancellation,  
+etc.)
+ 
+and
+ 
+roll
+ 
+up
+ 
+into
+ 
+summary
+ 
+fields
+ 
+for
+ 
+segmentation.
+ 
+This  is  how  Airbnb,  Uber,  ClassPass  do  it.  
+ 
+🎯  Strategic  Note  For  You  as  Founder  
+Because  GoNow  is:  
+●  Location-based  ●  Last-minute  focused  ●  Multi-category  ●  Two-sided  ●  Marketplace  with  credits  
+Your  CRM  must  support:  
+●  Dynamic  pricing  experiments  ●  AI  recommendations  ●  Capacity  optimization  ●  Lifecycle  automation  ●  LTV  modeling  ●  Seller  performance  coaching  
+This  database  becomes  your  competitive  moat.  
+ 
+If  you’d  like  next,  I  can:  
+●  Map  this  into  a  HubSpot  or  Salesforce  schema  ●  Design  the  event  tracking  architecture  ●  Define  customer  lifecycle  stages  formally  ●  Or  create  segmentation  playbooks  for  launch  
+What  do  you  want  to  tackle  next?  
+--- Page 12 ---
+ 

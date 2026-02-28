@@ -1,0 +1,25 @@
+<!-- Payout Email Body -->
+<h2>Payout On The Way! 💸</h2>
+<p>Hi {{business_name}},</p>
+
+<p>We’ve just processed your payout for the recent cycle.</p>
+
+<div style="background-color: #e8f5e9; padding: 15px; border-left: 4px solid #28a745; margin: 20px 0;">
+    <p><strong>Payout Amount:</strong> ${{payout_amount}}</p>
+    <p><strong>Period:</strong> {{payout_period}}</p>
+    <p><strong>Status:</strong> Processing (Funds should arrive in 1-2 business days)</p>
+</div>
+
+<h3>Summary:</h3>
+<ul>
+    <li>Gross Sales: ${{gross_sales}}</li>
+    <li>Commission Fees: -${{commission_fees}}</li>
+    <li><strong>Net Payout: ${{payout_amount}}</strong></li>
+</ul>
+
+<div style="text-align: center;">
+    <a href="{{dashboard_link}}" class="button">View Dashboard</a>
+</div>
+
+<p>Keep up the great work!<br>
+<strong>The GoNow Partner Team</strong></p>

@@ -1,0 +1,76 @@
+{
+  "in_app_messages": [
+    {
+      "id": "IAM-01",
+      "trigger": "app_open_count_1",
+      "type": "modal",
+      "title": "Start using GoNow today: First Deal Dropped! 🚀",
+      "body": "It's time to start saving. Our inaugural deal is live and waiting for you. Tap to view details and book your first experience.",
+      "action_button": "Enable Notifications",
+      "dismiss_button": "Maybe Later"
+    },
+    {
+      "id": "IAM-02",
+      "trigger": "view_category_beauty",
+      "type": "banner",
+      "title": "Recommended for you: 50% Off Spa Days",
+      "body": "Based on your preferences, we found a deal that fits you perfectly. Enjoy a premium spa experience at half the price.",
+      "action_button": "View Deals",
+      "dismiss_button": "Dismiss"
+    },
+    {
+      "id": "IAM-03",
+      "trigger": "cart_abandoned_5m",
+      "type": "modal",
+      "title": "Action Required: Items in your cart",
+      "body": "You have items pending in your cart. High-demand deals expire quickly. Click here to complete your purchase.",
+      "action_button": "Go to Cart",
+      "dismiss_button": "Close"
+    },
+    {
+      "id": "IAM-04",
+      "trigger": "booking_completed_3",
+      "type": "modal",
+      "title": "Feedback Request: How was your experience?",
+      "body": "Thank you for choosing GoNow. We would value your feedback on your recent visit. Your review helps maintain our quality standards.",
+      "action_button": "Leave Review",
+      "dismiss_button": "No thanks"
+    },
+    {
+      "id": "IAM-S01",
+      "trigger": "seller_dashboard_view",
+      "type": "modal",
+      "title": "Action Needed: Complete Your Profile",
+      "body": "You are 80% there! meaningful interactions start with a complete profile. Add your business hours to finalize your setup.",
+      "action_button": "Finish Setup",
+      "dismiss_button": "Remind Me Later"
+    },
+    {
+      "id": "IAM-S02",
+      "trigger": "seller_dashboard_view_no_deal",
+      "type": "banner",
+      "title": "Maximize Revenue: Post Your First Deal",
+      "body": "Sellers who post in their first week see 3x higher engagement. Create your first listing today to start attracting customers.",
+      "action_button": "Create Deal",
+      "dismiss_button": "Dismiss"
+    },
+    {
+      "id": "IAM-B05",
+      "trigger": "launch_day_plus_4",
+      "type": "modal",
+      "title": "Don't Miss Out: Enable SMS Alerts 📱",
+      "body": "The best deals sell out in minutes. Enable SMS notifications to get instant alerts for exclusive drops near you.",
+      "action_button": "Enable SMS",
+      "dismiss_button": "No thanks"
+    },
+    {
+      "id": "IAM-B06",
+      "trigger": "app_open_count_3",
+      "type": "modal",
+      "title": "Customize Your Feed ❤️",
+      "body": "Help us Curate the best deals for you. Tell us your preferences so we can show you more of what you love.",
+      "action_button": "Set Preferences",
+      "dismiss_button": "Later"
+    }
+  ]
+}
